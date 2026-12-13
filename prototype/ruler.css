@@ -1,0 +1,86 @@
+/* 木工小铺、栈桥调查队。尺面始终为 1080 × 342 的正视画布。 */
+[data-page=ruler]{overflow:hidden;background:#8be5de;touch-action:manipulation}
+[data-page=ruler] .narrate{top:29px;right:135px}
+[data-page=ruler] .back{z-index:4}
+#ru-lab,.ru-bg{position:absolute;inset:0}
+.ru-bg{overflow:hidden;pointer-events:none}
+#ru-lab{--ru-wood:#8a4b2c;--ru-ink:#154f51;--ru-grass:#227962;color:var(--ru-ink)}
+#ru-lab [hidden]{display:none}
+.ru-title{position:absolute;top:24px;left:218px;width:714px;min-height:72px;border:4px solid #79412d;border-radius:32px;background:linear-gradient(#ffe9aa,#ffc574);padding:9px 30px 13px;display:flex;align-items:center;justify-content:space-between;box-shadow:inset 0 4px #fff4c2,inset 0 -6px #dc8145,0 5px #894429,0 10px #14656032}
+.ru-title b{font-size:32px;letter-spacing:3px;color:#83431d;text-shadow:0 2px #fff6cc}
+.ru-title::before,.ru-title::after{position:absolute;content:"";left:45px;top:-40px;width:9px;height:47px;border-radius:10px;background:#c28c49;border:3px solid var(--ru-wood)}
+.ru-title::after{left:auto;right:45px}
+#ru-meter{display:flex;align-items:center;gap:11px}
+#ru-meter i{font-style:normal;display:grid;place-items:center;border:3px solid #975425;color:#9f5b29;background:#ffeeb6;border-radius:50%;width:38px;height:38px;font-size:22px}
+#ru-meter .here{color:#fffceb;background:#e86d40;box-shadow:0 0 0 3px #fffceb}
+#ru-meter .done{background:#319973;color:#ffffdd;border-color:#1a6a59}
+.ru-say{position:absolute;left:201px;top:117px;width:947px;height:88px;display:grid;align-content:center;gap:3px;background:#fffdf0;border:4px solid #a25c35;box-shadow:0 5px #ad693b52;padding:4px 14px;border-radius:28px;text-align:center}
+.ru-say::before{content:"";width:21px;height:21px;position:absolute;left:-13px;top:30px;background:#fffdf0;transform:rotate(45deg);border-left:4px solid #a25c35;border-bottom:4px solid #a25c35}
+#ru-task{font-size:30px;line-height:1.25;white-space:nowrap}
+#ru-hint{font-size:22px;line-height:1.25;white-space:nowrap;color:#905231}
+#ru-hint.wrong{color:#b33a28}
+#ru-hint.right{color:#167054}
+.ru-buddy{position:absolute;left:41px;top:71px;width:154px;height:156px;z-index:1;filter:drop-shadow(0 6px #16564c2a)}
+#ru-table{position:absolute;left:60px;top:228px;width:1080px;height:342px;background:#fff9e3;border-radius:25px;box-shadow:0 0 0 6px #ffdfa4,0 0 0 10px #95502b,0 7px 0 10px #793d26,0 23px #9b573457}
+#ru-table.ru-long{height:481px}
+#ru-scale{position:absolute;inset:0;touch-action:none;cursor:grab;border-radius:24px}
+#ru-scale:active{cursor:grabbing}
+#ru-scale:focus-visible{outline:5px solid #1e51bc;outline-offset:3px}
+#ru-bar{position:absolute;top:591px;left:60px;width:1080px;height:139px;display:flex;align-items:center;justify-content:center;gap:19px;color:#854221}
+#ru-bar>span,.ru-read,.ru-yay{border:3px solid #ac652e;padding:15px 24px;border-radius:31px;box-shadow:0 4px #a0452647;background:#fff3d0;white-space:nowrap;font-size:25px}
+#ru-bar .white,#ru-bar .go{font-size:28px;min-height:79px;padding-inline:26px}
+#ru-bar .ru-arrow{width:95px;font:900 47px/1 sans-serif;padding-inline:0}
+#ru-bar .ru-choice,#ru-bar .ru-piece{gap:12px;padding-inline:18px;min-width:187px}
+#ru-bar .ru-piece{touch-action:none;cursor:grab}
+#ru-bar .ru-piece:active{cursor:grabbing}
+#ru-bar .ru-piece b,#ru-bar .ru-choice b,.ru-option b{font-size:22px;min-width:35px;height:35px;padding:3px 10px;border-radius:21px;background:#2a9079;color:#fff7dc;text-align:center}
+#ru-bar .ru-yay{font-size:28px;color:#0f6855;background:#d3f9c0}
+#ru-builder{position:absolute;top:68px;width:125px;height:131px;pointer-events:none;filter:drop-shadow(0 4px 1px #6438344d)}
+#ru-ghost{pointer-events:none;position:absolute;left:60px;top:228px;color:var(--ru-wood);border:4px solid var(--ru-wood);background:#ffda77;box-shadow:inset 0 -9px #ed9343,0 8px 15px #75392c55;border-radius:14px;font-size:26px;width:139px;line-height:63px;text-align:center;z-index:4}
+.ru-lines,.ru-records,.ru-mode,.ru-report{position:absolute;inset:0;display:flex;gap:20px;align-items:center;justify-content:center;background:linear-gradient(#fffdf2,#fff3c7);border-radius:25px;padding:20px}
+.ru-option,.ru-path{display:flex;flex-direction:column;flex:1;align-items:center;justify-content:center;gap:13px;padding:13px;border-radius:27px;border:4px solid #c58042;box-shadow:inset 0 -7px #ffe9ac,0 6px #955637;background:#fffef9;height:287px}
+.ru-lines .ru-option{background:#f1ffec;height:249px}
+.ru-lines .ru-option svg{width:285px;height:151px}
+.ru-records .ru-option span{display:block;width:193px;height:131px}
+.ru-records .ru-option b{height:auto;font-size:24px}
+.ru-records .ru-option small{color:#8f4827;font-size:27px}
+.ru-mode{padding-inline:58px;gap:36px}
+.ru-path{gap:5px}
+.ru-path span{display:block;width:197px;height:153px}
+.ru-path b{font-size:30px;color:#257759}
+.ru-path small{font-size:20px;color:#984e2c}
+.ru-path:nth-child(2){background:#f0fff3;border-color:#4c9b83;box-shadow:inset 0 -7px #b4f0d3,0 6px #346757}
+.ru-side,.ru-dot{position:absolute;transform:translate(-50%,-50%);touch-action:manipulation}
+.ru-side{width:355px;height:65px;display:grid;place-items:center;border-radius:26px}
+.ru-side.vertical{width:76px;height:182px}
+.ru-side b,.ru-dot{border-radius:50%;border:4px solid #fff7ec;box-shadow:0 3px 0 2px #7a4a32,0 6px 8px #74392344;background:#cc5b34;color:#fffbe0;width:52px;height:52px;font-size:25px;display:grid;place-items:center}
+.ru-side[aria-pressed=true] b,.ru-dot[aria-pressed=true]{background:#1a9272;outline:4px solid #ffcc40;box-shadow:0 0 0 7px #9b5c2c}
+.ru-sheet{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-evenly;gap:17px;padding:17px 28px}
+.ru-observe{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:560px}
+.ru-observe b{display:block;color:#166b62;background:#c7f5dc;padding:7px 24px;border-radius:23px;font-size:23px}
+.ru-observe>div{height:297px;width:526px}
+.ru-targets{display:flex;gap:9px;margin-top:8px}
+.ru-targets .white{font-size:20px;padding:1px 14px 5px;min-height:55px;letter-spacing:0}
+.ru-targets [aria-pressed=true]{background:#a6ecd8;box-shadow:inset 0 -5px #70d7bb,0 4px #28654b;border-color:#26745f;color:#115346}
+.ru-targets+div{height:236px}
+.ru-observe p{font-size:23px;color:#8e5028;text-align:center}
+.ru-entry{display:grid;gap:11px;width:400px;align-content:center;padding:13px 18px 20px;border-radius:28px;background:#fadead;box-shadow:inset 0 0 0 3px #b47641}
+.ru-field{background:#fcffed;color:#734322;font-size:26px;display:flex;gap:20px;align-items:center;justify-content:center;height:60px;border-radius:21px;box-shadow:inset 0 3px 5px #79533845}
+#ru-value{font-size:38px;color:#17634d}
+.ru-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px}
+#ru-lab .ru-key{min-height:57px;padding:0 5px 4px;border-radius:21px;border-width:3px;font-size:28px}
+#ru-lab .ru-key:nth-child(10),#ru-lab .ru-key:nth-child(12){font-size:21px;background:#ffdaa0}
+.ru-entry .go{font-size:27px;min-height:67px;margin-top:3px}
+.ru-report>div{width:558px}
+.ru-report section{background:#e4f5d8;text-align:center;width:419px;border:3px dashed #6bb292;border-radius:24px;padding:24px 5px;display:grid;gap:13px;font-size:24px}
+.ru-report section b{font-size:31px}
+.ru-report section strong{color:#995126;font-size:26px}
+@media(prefers-reduced-motion:no-preference){
+ .ru-fall{animation:ruFall 11s linear infinite}
+ #ru-builder .kitty-neck{animation:kitBreath 1.6s infinite ease-in-out}
+ .ru-dot[aria-pressed=true],.ru-side[aria-pressed=true] b{animation:ruMark .28s ease-out}
+ .ru-yay,.ru-buddy.is-petted{animation:ruMark .47s ease-out}
+ .ru-buddy:not(.is-petted) .kitty-head{animation:kitCurious 7s ease-in-out infinite}
+}
+@keyframes ruMark{45%{scale:1.13}}
+@keyframes ruFall{0%{opacity:0;transform:translateY(-135px)}15%,75%{opacity:1}50%{transform:translate(25px,120px)}100%{opacity:0;transform:translate(-6px,397px)}}

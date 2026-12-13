@@ -1,0 +1,28 @@
+[data-page=claw],[data-page=clawLobby]{overflow:hidden;touch-action:none;background:#fde0c8}
+[data-page=claw]>canvas,[data-page=clawLobby]>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+[data-page=claw] .narrate,[data-page=clawLobby] .narrate{top:29px;right:135px}
+.cl-banner,.cl-count,.cl-legend,#cl-advice,.cl-label,.cl-facts{position:absolute;z-index:1}
+.cl-banner,.cl-count,.cl-label{display:flex;justify-content:center;align-items:center;border:4px solid #874835;background:#fff9df;box-shadow:inset 0 -6px #f8cd8f,0 5px #763f34;border-radius:35px;white-space:nowrap;color:#6b3831}
+.cl-banner,.cl-legend,#cl-advice{left:50%;transform:translateX(-50%);pointer-events:none}
+.cl-banner{font-size:39px;min-width:448px;top:22px;height:87px;padding:0 29px 6px}
+.cl-count{top:35px;left:146px;padding:9px 24px 14px;font-size:27px}
+.cl-legend,#cl-advice{background:#3e5657f7;border-radius:26px;color:#fff8df;font-size:22px;padding:9px 24px;border:3px solid #fff9dd;white-space:nowrap}
+.cl-legend{top:119px;padding-block:7px}
+.cl-facts{top:37px;left:143px;min-height:64px;font-size:24px;padding-inline:23px}
+#cl-advice{bottom:32px;font-size:24px;border-radius:42px;padding:14px 24px}
+.cl-label{font-size:28px;border-radius:20px;min-width:107px;height:52px;transform:translateX(-50%);padding:0 18px 4px;border-width:3px;box-shadow:inset 0 -4px #ffd480,0 4px #784132;pointer-events:none}
+button.cl-label{pointer-events:auto;min-width:139px;height:59px;font-size:24px}
+.cl-label.cl-target{background:#ffdb66;border-color:#a23e4d;color:#792f3d;box-shadow:0 0 0 5px white,0 8px #86443c}
+.cl-label.cl-muted{background:#e5ede9;color:#556361;box-shadow:0 4px #486164;border-color:#647369}
+.cl-label[hidden]{display:none}
+[data-page=clawLobby] footer{position:absolute;left:0;right:0;bottom:25px;display:flex;justify-content:center;gap:21px}
+[data-page=clawLobby] footer button{font-size:28px}
+[data-page=clawLobby] footer small{font-size:20px;color:#87421f}
+[data-page=claw] #hop{font-size:29px}
+[data-page=claw] #dash{font-size:24px}
+[data-page=claw] #dash.cl-slow{background:#f6c3eb}
+[data-page=clawWin]{background:radial-gradient(#fff8 2px,transparent 3px) 0 0/32px 32px,linear-gradient(148deg,#f69c91,#ffd677)}
+.cl-win>div:not([class]){font-size:20px;color:#8b5645}
+.cl-win .bk-prize{margin:0}
+[data-page=claw]~#pal-toast{bottom:auto;top:130px}
+@media(prefers-reduced-motion:reduce){.cv-face,.bk-guide{animation:none}}

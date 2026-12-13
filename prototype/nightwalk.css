@@ -1,0 +1,79 @@
+/* 夜市的题面、灯数和落点跟着摇杆操作变化，点击不会越过小猫直接作答。 */
+#night-walk {
+ position:absolute; inset:0; isolation:isolate; overflow:hidden;
+ background:#272050; touch-action:none;
+}
+#night-walk canvas {
+ display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+#night-walk .back { z-index:2 }
+[data-page=nightWalk] .narrate { right:135px; top:29px }
+#night-walk .nw-tool {
+ position:absolute; left:136px; top:33px; padding:0 17px 5px; min-height:70px; min-width:138px;
+ font-size:22px; letter-spacing:0; color:#75375d; border-color:#853c57;
+}
+#night-walk .nw-tool[aria-pressed=true] {
+ color:#225555; background:linear-gradient(#e1ffef,#82e7d6); border-color:#176162;
+ box-shadow:inset 0 -5px #49b8b0,0 5px #36324f,0 0 19px #aafffc;
+}
+.nw-title,.nw-tag,#nw-meter,.nw-foot { position:absolute; pointer-events:none; text-align:center; white-space:nowrap }
+.nw-title {
+ top:27px; left:50%; transform:translateX(-50%); border:4px solid #873b52; border-radius:57px;
+ background:#fff5d5; color:#74334d; display:flex; align-items:center; gap:17px;
+ box-shadow:0 5px #59304b,inset 0 -6px #ffd287,0 11px 21px #23113d66;
+ min-height:78px; padding:8px 25px 11px 11px; font-size:28px;
+}
+.nw-title b {
+ background:#b03853; border-radius:29px; color:white; font-size:25px;
+ padding:8px 18px; text-shadow:0 2px #6e3154;
+}
+.nw-tag {
+ top:305px; transform:translateX(-50%); line-height:1.3; padding:4px 22px 7px;
+ font-size:33px; color:#622f55; background:#fff7d6; border:4px solid #833d50;
+ box-shadow:0 5px #602745,inset 0 -4px #ffdd9a; border-radius:36px;
+}
+.nw-tag.balanced { background:#fff398; color:#945223; border-color:#ae6631; box-shadow:0 5px #77432f,0 0 24px 4px #ffd676 }
+.nw-tag.ready,#night-walk #hop.armed {
+ color:#214d50; background:linear-gradient(#dbffdf,#89efd8); border-color:#fffdd3;
+ outline:4px solid #178479; box-shadow:inset 0 -6px #4ec2a4,0 7px #205158,0 0 0 10px #fff8bd;
+}
+.nw-1 .nw-tag {
+ top:241px; min-width:98px; font-size:44px; padding:6px 13px;
+ background:none; border:3px solid transparent; box-shadow:none;
+}
+.nw-1 .nw-tag.ready { background:#bdffed; box-shadow:0 5px #225158 }
+.nw-flight .nw-tag { visibility:hidden }
+#nw-meter:not(:empty) {
+ top:133px; left:50%; transform:translateX(-50%); display:flex; align-items:center;
+ padding:5px 10px; border-radius:42px; gap:8px; color:#ccc9f3;
+ border:3px solid #978acc; background:#302556ed;
+}
+#nw-meter span {
+ display:grid; place-items:center; width:48px; height:43px; border-radius:27px;
+ font-size:25px; background:#514984;
+}
+#nw-meter .past { background:#ffcf72; color:#763c34 }
+#nw-meter .here {
+ color:#184d52; background:#8af5d7; box-shadow:0 0 0 3px #fffece,0 0 17px #87edd1;
+}
+.nw-2 .nw-tag { top:351px; font-size:23px; padding:4px 15px 7px; border-width:3px }
+.nw-2 .nw-tag:not(.ready) { background:#e5d3ff; color:#552c6c; box-shadow:0 4px #602745,inset 0 -3px #d3acfa }
+.nw-2 #nw-tag-2:not(.ready),.nw-2 #nw-tag-3:not(.ready) { color:#12544d; background:#b1f5f3; box-shadow:0 4px #602745,inset 0 -3px #6bdfcd }
+.nw-foot {
+ bottom:22px; left:253px; width:614px; height:104px; border-radius:48px;
+ display:grid; align-content:center; justify-items:center; gap:3px; padding-bottom:5px;
+ color:#fff6d4; background:#2e2254f5; border:4px solid #ffc679;
+ box-shadow:inset 0 -6px #221942,0 5px #731a4d9e;
+}
+.nw-foot b { font-size:30px; color:#ffe287; display:flex; align-items:center; justify-content:center }
+.nw-foot p { font-size:22px }
+.nw-eight { display:inline-flex; gap:5px; align-items:center; margin:0 9px }
+.nw-eight i { width:19px; height:21px; border-radius:50%; background:#ffad5c; box-shadow:inset 0 -3px #d76162 }
+.nw-eight em { width:12px }
+.nw-eight em~i { background:#9af2db; box-shadow:inset 0 -3px #329b9d }
+#night-walk.nw-busy :is(#hop,.nw-tool,#dash),#night-walk.nw-clear :is(#stick,#hop,#dash,.nw-tool) { opacity:.55; pointer-events:none }
+#night-walk.nw-clear .nw-foot { background:#226558; border-color:#fffa8f; box-shadow:0 0 29px #ffc778 }
+@media(prefers-reduced-motion:no-preference) {
+ .nw-2.nw-busy .nw-foot b { animation:nw-count .24s ease-out }
+ @keyframes nw-count { 50% { transform:scale(1.09); color:#fff2cb } }
+}

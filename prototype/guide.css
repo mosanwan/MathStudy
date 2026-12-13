@@ -1,0 +1,10 @@
+.narrate{position:absolute;top:130px;right:35px;z-index:3;flex-direction:column;gap:4px;font-size:17px;background:#fff6c9;letter-spacing:1px;color:#784535}
+[data-page="garden"] .narrate,[data-page="review"] .narrate,[data-page="dock"] .narrate{top:29px;right:135px}
+.voice-bars{height:23px;display:flex;align-items:center;gap:4px;margin-top:3px}
+.voice-bars i{width:5px;height:13px;border-radius:4px;background:#b05557}
+.voice-bars i:nth-child(2){height:23px;animation-delay:-.19s!important}
+.voice-bars i:nth-child(3){height:17px;animation-delay:-.32s!important}
+.telling{background:#abf4db;box-shadow:0 5px #427769,inset 0 -4px #6cdbb3}
+.telling i{animation:talking .46s ease-in-out infinite alternate;background:#28725c}
+@keyframes talking{to{transform:scaleY(.3)}}
+.paper:has([data-volume="voice"]){gap:22px;padding-block:38px}

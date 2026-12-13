@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.92" android:scaleY="0.92">
+        <!-- The collar and little brass bell peek out below the white chin. -->
+        <path android:fillColor="#F54E37" android:strokeColor="#FFF5CD" android:strokeWidth="2.5"
+            android:pathData="M39,66L69,66L68,77.5Q54,85 40,77.5Z" />
+        <path android:fillColor="#FFCD3D" android:strokeColor="#8F4323" android:strokeWidth="1.4"
+            android:pathData="M49.5,81a4.5,4.5 0,1 0,9 0a4.5,4.5 0,1 0,-9 0" />
+        <path android:fillColor="#8F4323" android:pathData="M52.6,81.5a1.4,1.4 0,1 0,2.8 0a1.4,1.4 0,1 0,-2.8 0M53.4,81.5h1.2v4h-1.2Z" />
+
+        <!-- Rounded ears, a warm orange coat and a light keyline against the lake. -->
+        <path android:fillColor="#FFB044" android:strokeColor="#FFF7D8" android:strokeWidth="3.8"
+            android:pathData="M28,48Q27,28 33,29Q37,29 46,36Q54,34 62,36Q71,29 75,29Q81,28 80,48C88,66 73,74 54,74C35,74 20,66 28,48Z" />
+        <path android:fillColor="#FF8965" android:strokeColor="#D56429" android:strokeWidth="1.3"
+            android:pathData="M32,44Q31,34 34,34Q36,34 41,39Q36,40 32,44ZM76,44Q77,34 74,34Q72,34 67,39Q72,40 76,44Z" />
+        <path android:fillColor="#DF6624"
+            android:pathData="M43,36L46,38L50,37Q50,44 48,44Q46,44 43,36ZM51,37H57Q56.5,46 54,46Q51.5,46 51,37ZM58,37L62,38L65,36Q62,44 60,44Q58,44 58,37ZM30,48Q36,50 36,52Q36,54 28.3,53ZM27.8,56Q35,55 35,57Q35,59 28.4,61ZM78,48Q72,50 72,52Q72,54 79.7,53ZM80.2,56Q73,55 73,57Q73,59 79.6,61Z" />
+        <path android:fillColor="#FFF9E9"
+            android:pathData="M28.5,63C36,60 45,65 49,54Q54,40 59,54C63,65 72,60 79.5,63C72,78 36,78 28.5,63Z" />
+
+        <!-- Amber eyes, catchlights, blush and a smiling muzzle. -->
+        <path android:fillColor="#3D251F"
+            android:pathData="M37.6,53.4a4.5,5.4 0,1 0,9 0a4.5,5.4 0,1 0,-9 0M61.4,53.4a4.5,5.4 0,1 0,9 0a4.5,5.4 0,1 0,-9 0" />
+        <path android:fillColor="#C17733"
+            android:pathData="M39.5,55.2Q42,57 44.7,55.2Q42,60 39.5,55.2ZM63.3,55.2Q66,57 68.5,55.2Q66,60 63.3,55.2Z" />
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M39,51.4a1.65,1.65 0,1 0,3.3 0a1.65,1.65 0,1 0,-3.3 0M62.8,51.4a1.65,1.65 0,1 0,3.3 0a1.65,1.65 0,1 0,-3.3 0" />
+        <path android:fillColor="#FC896B"
+            android:pathData="M34,60.3a4,2.3 0,1 0,8 0a4,2.3 0,1 0,-8 0M66,60.3a4,2.3 0,1 0,8 0a4,2.3 0,1 0,-8 0" />
+        <path android:fillColor="#FF8069" android:strokeColor="#612E25" android:strokeWidth="1.35"
+            android:pathData="M50.6,62Q54,61 57.4,62Q57.2,67 54,67Q50.8,67 50.6,62Z" />
+        <path android:strokeColor="#612E25" android:strokeWidth="1.5" android:strokeLineCap="round"
+            android:pathData="M48,60Q50,64 54,60Q58,64 60,60M54,60V58M32,59L23,58M32.5,62L25,64M76,59L85,58M75.5,62L83,64" />
+        <path android:fillColor="#88412E" android:pathData="M51,56Q54,54.2 57,56Q57,57 54,59Q51,57 51,56Z" />
+    </group>
+</vector>

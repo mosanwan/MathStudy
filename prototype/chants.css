@@ -1,0 +1,27 @@
+.bk-top{gap:16px;left:138px}
+.bk-top .ch-link{font-size:23px;padding-inline:17px;min-height:65px}
+[data-page=chants],[data-page=chantWin]{background:radial-gradient(circle at 38% 84%,#fffeba77,transparent 41%),linear-gradient(165deg,#55c1b4,#298b81);color:#6c4431}
+[data-page=chants] .narrate{top:29px;right:135px}
+[data-page=chants] h1{text-align:center;position:absolute;left:0;top:27px;width:100%;pointer-events:none}
+.ch-actions{position:absolute;top:34px;right:236px}
+.ch-actions button{font-size:24px;padding-inline:24px;min-height:68px}
+.ch-tabs{position:absolute;top:122px;left:67px;display:flex;gap:21px}
+.ch-row{border-radius:29px;width:100px;height:71px;background:#fff6d1;box-shadow:inset 0 -6px #ffc676,0 6px #72423e;border:4px solid #8d4c35;font-size:35px}
+.ch-row i{position:absolute;top:-11px;right:-8px;color:#e8554f;text-shadow:0 2px white;font-size:26px;font-style:normal}
+.ch-row[aria-pressed=true]{background:#ffd04d;box-shadow:inset 0 -8px #f38a3a,0 5px #7e3a37;transform:translateY(-6px)}
+.ch-garden{position:absolute;display:flex;inset:223px 63px 133px;border-radius:47px;background:#fff6dc;box-shadow:0 8px #765240,inset 0 -9px #eac194;border:5px solid #834535;padding:17px 25px 27px;align-items:center;gap:24px}
+.ch-bed{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:105px;gap:11px 14px;width:750px}
+.ch-card{border:3px solid #c97158;background:#ffe0d7;box-shadow:inset 0 -4px #ffbaaa,0 3px #b75c46;border-radius:28px;font-size:32px;color:#733c37}
+.ch-card small{display:block;font-size:23px}
+.ch-card span{color:#b23d47}
+.ch-card.folded span{font-size:0}
+.ch-card.folded span:after{content:'？';font-size:25px}
+.ch-card.heard{background:#c2f5e3;border-color:#26857b;box-shadow:inset 0 -5px #7fdfc0,0 3px #276558}
+.ch-garden aside{width:226px;text-align:center;display:grid;justify-items:center;gap:9px}
+.ch-garden aside b{font-size:34px;color:#257569}
+.ch-garden aside p,.ch-sum{font-size:20px}
+.ch-cat{width:163px;height:164px;animation:bk-nod 3s ease-in-out infinite}
+.ch-sum{background:#fae2ae;border-radius:40px;padding:8px 18px}
+[data-page=chants] footer{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:30px;white-space:nowrap}
+[data-page=chants] footer button{font-size:29px}
+[data-page=chants] footer small{font-size:23px}

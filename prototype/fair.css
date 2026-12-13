@@ -1,0 +1,63 @@
+/* 湖畔游园会的操作空间与 1200 × 750 画面共用同一坐标系。 */
+[data-page=fair] .narrate { top:29px; right:135px }
+#fair,.fa-world,#fa-board { position:absolute; inset:0; overflow:hidden }
+#fair { isolation:isolate; color:#713b29; background:#8edbd6 }
+.fa-world { pointer-events:none; z-index:-1 }
+#fa-board { touch-action:none; cursor:grab; outline:none }
+#fa-board:active { cursor:grabbing }
+#fair header {
+ position:absolute; left:50%; top:24px; transform:translateX(-50%);
+ display:flex; align-items:center; justify-content:center; gap:27px;
+ border-radius:52px; border:4px solid #88422b; box-shadow:inset 0 -6px #ffcd78,0 6px #83402d,0 10px #52363633;
+ background:linear-gradient(#ffffef,#ffedb8); padding:9px 23px 13px 33px; pointer-events:none;
+}
+#fair h1 { font-size:35px; letter-spacing:2px; white-space:nowrap }
+#fa-stage { display:flex; align-items:center; gap:10px }
+#fa-stage i {
+ display:grid; place-items:center; width:45px; height:45px; font-style:normal; font-size:23px;
+ border:3px solid #de9b53; border-radius:51%; background:#ffe1a6;
+}
+#fa-stage i.on { background:#ffcc3f; border-color:#a6642f; box-shadow:inset 0 4px #fff5ab,0 2px #8d4e2a }
+#fa-stage i.won { background:#209c7c; border-color:#146158; color:#fff }
+#fair .fa-reset { position:absolute; left:139px; top:32px; min-height:68px; font-size:24px; padding-inline:21px }
+#fa-goal {
+ position:absolute; top:114px; left:50%; transform:translateX(-50%); padding:6px 40px 9px; white-space:nowrap;
+ border-radius:31px; color:#fffbea; background:#156465; font-size:28px; border:3px solid #fffdde;
+ box-shadow:0 5px #346e7644; letter-spacing:1px; pointer-events:none;
+}
+.fa-table #fa-goal { background:#984c5d }
+.fa-div #fa-goal { top:107px; font-size:25px; padding-block:3px 6px }
+#fair footer {
+ position:absolute; bottom:25px; left:33px; right:33px; min-height:79px; display:flex; align-items:center;
+ gap:13px; justify-content:space-between;
+}
+#fa-tools { display:flex; gap:12px; align-items:center }
+#fair footer :is(.white,.go) { min-height:76px; font-size:27px; padding:0 23px 5px; white-space:nowrap }
+#fair footer .round { width:69px; height:69px; font-size:34px; padding-bottom:5px }
+#fair footer .go { padding-inline:31px; font-size:30px }
+#fa-msg {
+ display:grid; place-items:center; flex:1; min-height:74px; padding:5px 15px 7px; border-radius:38px;
+ text-align:center; font-size:23px; line-height:1.29; background:#124f5bef; border:3px solid #fff7d6;
+ color:#fffce3; box-shadow:0 4px #073d5140;
+}
+#fa-msg[data-tone=yes] { background:#126f59; border-color:#fcec90 }
+#fa-msg[data-tone=retry] { background:#99464a; border-color:#ffe7a2 }
+#fa-pad { touch-action:none; -webkit-touch-callout:none }
+#fair.fa-charging #fa-pad { scale:.94; background:#a8fdb4; box-shadow:inset 0 -6px #51d295,0 5px #2a7c63 }
+#fair.fa-solved #fa-board { pointer-events:none }
+#fair.fa-solved .fa-reset,#fair.fa-solved footer>.white { opacity:.55; pointer-events:none }
+#fair.fa-solved .kitty-rest { display:none }
+#fair.fa-solved .kitty-smile,#fair.fa-solved .kitty-wave { display:inline }
+#fair.fa-paused * { animation-play-state:paused }
+@media(prefers-reduced-motion:no-preference) {
+ .fa-float { animation:fa-breeze 16s ease-in-out infinite alternate }
+ .fa-swim { animation:fa-fish-jump 2.25s ease-in-out infinite }
+ .fa-train { animation:fa-stop .23s cubic-bezier(.28,.75,.38,1) }
+ #fair.fa-charging #fa-kitty { animation:fa-squash .47s ease-in-out infinite }
+ #fair.fa-solved #fa-tools .go { animation:fa-bounce .28s ease-out }
+ @keyframes fa-breeze { to { transform:translate(72px,0) } }
+ @keyframes fa-fish-jump { 0%,100% { transform:translate(-21px,19px) } 50% { transform:translate(19px,-11px) } }
+ @keyframes fa-stop { from { transform:translate(var(--fx),var(--fy)) } 62% { transform:translate(0,-12px) } }
+ @keyframes fa-squash { 50% { transform:scale(1.06,.87) } }
+ @keyframes fa-bounce { 0% { scale:.82 } 66% { scale:1.08 } }
+}

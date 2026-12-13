@@ -1,0 +1,46 @@
+.night-scene{position:absolute;inset:0;pointer-events:none}
+#scene[data-page="festival"] .board-title{color:#693035;background:#ffe8b1}
+.night-intro{position:absolute;top:146px;left:0;width:100%;font-size:32px;color:#fff5d9;text-align:center;text-shadow:0 3px 0 #37245d,0 0 15px #131234}
+.stalls{position:absolute;top:234px;left:64px;width:1072px;height:314px;display:flex;align-items:center;justify-content:space-between}
+.stall{width:343px;height:312px}
+.stall>svg{filter:drop-shadow(0 8px 5px #250f4499)}
+.stall.locked>svg{filter:saturate(.68) brightness(.85)}
+.stall.active>svg{filter:drop-shadow(0 0 23px #ffd275a6)}
+.stall-cat{position:absolute;width:147px;height:147px;top:65px;left:99px;animation:float 3.4s ease-in-out infinite}
+.stall .tag{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:46px;font-size:28px;padding:10px 28px 13px}
+.stall.active .tag{background:#ffdf89}
+[data-page="festWin"] .finale{background:#221a3d4d}
+[data-page="festWin"] .finale:before{background:#1b123432}
+[data-page="festWin"] .finale h1{text-shadow:0 4px #592b45}
+[data-page="festWin"] .equation p{font-size:27px}
+[data-page="festPlay"] .mission{padding:10px 14px 13px;top:21px}
+[data-page="festPlay"] .mission p{font-size:31px}
+[data-page="festPlay"] .mission h1{color:#984255}
+.puzzle-area{position:absolute;top:158px;width:1200px;height:414px}
+.night-pal{position:absolute;left:20px;top:355px;width:180px;height:190px;animation:float 4s ease-in-out infinite;pointer-events:none}
+.night-foot{position:absolute;bottom:45px;left:91px;right:91px;display:flex;align-items:center;justify-content:center;gap:23px}
+.night-foot button{font-size:29px;min-width:178px;padding-inline:26px}
+.night-foot p{font-size:25px;color:#fef6df;border-radius:30px;padding:14px 20px;line-height:1.42;background:#271d4ecf;border:3px solid #eee7ff7d;text-align:center;width:542px}
+.night-foot .cat-power{font-size:25px;gap:6px;padding-inline:20px}
+.cat-power[aria-pressed="true"]{background:#98eeda;box-shadow:inset 0 -5px #57b7a4,0 4px #316b5b}
+.strings{position:absolute;inset:9px 139px 11px 192px;display:grid;gap:9px}
+.string-line{display:flex;align-items:center;gap:16px;background:#25204fc9;border-radius:36px;border:3px solid #a599d3;padding:0 10px 0 20px}
+.string-line span{background:#fff0cd;color:#713846;width:65px;border-radius:50%;height:65px;flex:none;display:grid;place-items:center;font-size:34px}
+.string-line svg{height:109px;width:693px}
+.string-line.taken{background:#62445c;border-color:#ffda73;box-shadow:0 0 12px #ffce7a,inset 0 0 12px #ffce7a}
+.string-line b{font-size:32px;color:#adffde;position:absolute;right:50px}
+.bridge-board{position:relative;height:100%}
+.jumper{width:160px;height:166px;position:absolute;top:59px;margin-left:-80px;filter:drop-shadow(0 6px #30294766)}
+.count-help{position:absolute;left:50%;top:-5px;transform:translateX(-50%);display:flex;align-items:center;font-size:25px;gap:7px;background:#201e4dd9;color:#fff9df;border-radius:30px;padding:9px 20px}
+.count-help i{width:21px;height:21px;border-radius:50%;background:#ffc16a;box-shadow:inset 0 3px #fff4cd}
+.count-help .second{background:#6be3de}
+.count-help i:nth-child(5){margin-left:13px}
+.jump-choices{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:41px;justify-content:center}
+.jump{min-width:175px;font-size:36px}
+.array-board{position:absolute;inset:0 93px 0 169px;display:flex;align-items:center;justify-content:space-between}
+.array-board>svg{width:626px;height:394px;background:#211a4dc2;border:3px solid #ccb0e0;border-radius:40px}
+.dials{display:grid;gap:14px;width:281px;padding:21px 13px;background:#352956de;border:3px solid #d5b8e5;color:#fff1d0;border-radius:34px;text-align:center}
+.stepper b{display:block;font-size:24px;margin-bottom:8px}
+.stepper>div{display:flex;align-items:center;justify-content:space-between;font-size:31px}
+.stepper .round{width:72px;height:72px;font-size:43px;padding-bottom:5px}
+.dials p{margin-top:9px;font-size:31px;background:#170e3a9e;color:#ffebb0;padding:8px;border-radius:26px}

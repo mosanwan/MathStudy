@@ -1,0 +1,86 @@
+/* 橱柜和食物的插图放在同一块工作台里。交互区域保持不动，只给内部插图加动画。 */
+#kt-work,.kt-room{position:absolute;inset:0}
+#kt-work{color:#763d24;isolation:isolate}
+#kt-work [hidden]{display:none}
+.kt-room{pointer-events:none;z-index:-1}
+#kt-work h1{position:absolute;top:33px;left:407px;width:386px;text-align:center;letter-spacing:4px;font-size:37px;color:#974529;text-shadow:0 2px #fff}
+.kt-book{position:absolute;top:136px;left:34px;width:269px;height:480px;padding:13px 11px 19px 15px;background:linear-gradient(90deg,#f56d65 13px,#ffedc3 13px,#fff9df 30px);border:5px solid #884c34;border-radius:22px 31px 31px 22px;box-shadow:inset 0 -7px #f1c583,0 5px #ae5836,0 11px #a34e30,0 17px #6c301839;display:flex;flex-direction:column;gap:11px}
+.kt-book::before{position:absolute;content:"";width:31px;height:14px;border:3px solid #864b32;border-radius:10px;background:linear-gradient(white,#c0c9c4);left:-21px;top:53px;box-shadow:0 130px #d8e0db,0 260px #d8e0db,0 370px #d8e0db,0 134px #904d35,0 264px #904d35,0 374px #904d35}
+.kt-book h2,.kt-pantry h2{font-size:27px;text-align:center;letter-spacing:3px;color:#984929}
+.kt-book h2::before,.kt-book h2::after{content:"";display:inline-block;width:19px;margin:0 8px;vertical-align:middle;border-top:4px solid #e99863;border-radius:5px}
+.kt-recipe{display:flex;align-items:center;justify-content:center;gap:1px;width:100%;flex:1;background:#f8e6c6;border:3px solid transparent;border-radius:20px;font-size:26px;box-shadow:inset 0 -4px #dd9e6340}
+.kt-recipe[aria-pressed=true]{background:linear-gradient(#fff8c1,#ffdf8e);border-color:#c2682b;box-shadow:inset 0 0 0 4px #ffffed,0 4px #b56a32}
+.kt-recipe[aria-pressed=true]::after{content:"";position:absolute;right:-12px;top:41%;width:18px;height:18px;transform:rotate(45deg);background:#fff2b5;border:3px solid #c2682b;border-left:0;border-bottom:0;border-radius:4px}
+.kt-recipe svg{width:112px;height:94px;flex-shrink:0;filter:drop-shadow(0 4px #8f451325)}
+.kt-recipe span{min-width:106px;white-space:nowrap}
+.kt-recipe small{display:block;width:max-content;padding:3px 10px;margin:7px auto 0;border-radius:15px;font-size:19px;background:#fff9df;color:#885237}
+.kt-recipe b{position:absolute;left:5px;top:-4px;line-height:1.2;font-size:32px;color:#e74a54;-webkit-text-stroke:2px white}
+.kt-learned small{background:#d0f6d4;color:#176956}
+.kt-learned::before{content:"✓";position:absolute;right:-4px;bottom:-3px;width:28px;height:28px;border-radius:50%;background:#368462;color:white;border:2px solid #faffdf;font-size:21px;line-height:28px}
+.kt-gather{position:absolute;left:57px;top:650px;width:225px;font-size:29px;padding-inline:0;min-height:67px}
+.kt-gather svg{width:60px;height:54px}
+.kt-board{position:absolute;left:330px;top:124px;width:540px;height:131px;border:5px solid #82422d;border-radius:29px;box-shadow:inset 0 0 0 8px #ffb766,inset 0 0 0 12px #9e5633,0 6px #944525,0 12px #5e331c22;background:linear-gradient(155deg,#397f68,#235a52);color:#fffcdc;display:flex;align-items:center;padding:0 20px 0 12px;text-align:center}
+.kt-board::before,.kt-board::after{content:"";width:13px;height:33px;border-radius:10px;position:absolute;background:#f9dfa8;border:3px solid #8b4830;top:-22px;left:126px}
+.kt-board::after{left:auto;right:126px}
+.kt-board>div:first-child{width:161px;flex-shrink:0;border-right:3px dashed #d8f3ce8c;font-size:28px}
+.kt-board small{display:block;font-size:21px;color:#ffe39d;margin-top:5px}
+.kt-board strong{flex:1;color:#ffe288;font-size:36px}
+.kt-count{flex:1;display:grid;justify-items:center;font-size:24px;line-height:32px}
+.kt-count svg{height:58px;width:88px;filter:drop-shadow(0 2px #d6fdcf66)}
+.kt-count span{min-width:79px;background:#1341379e;border-radius:17px}
+.kt-count.kt-right span{background:#bef7ba;color:#176442}
+.kt-count.kt-right span::after{content:" ✓"}
+.kt-count.kt-extra span{background:#ffd8c3;color:#a53934}
+#kt-hint{position:absolute;top:278px;left:600px;transform:translateX(-50%);white-space:nowrap;font-size:25px;background:#ffffe9;color:#20675d;padding:8px 27px;border-radius:25px;box-shadow:0 4px #4e754b4a}
+#kt-hint.kt-warn{color:#a13627;background:#ffe9ae}
+.kt-bowl{position:absolute;left:390px;top:329px;width:420px;height:210px;touch-action:none;overflow:visible;border-radius:45%;cursor:grab}
+.kt-bowl:active,.kt-item:active{scale:1}
+.kt-bowl:disabled{opacity:1;cursor:default}
+.kt-bowl.kt-hover{filter:drop-shadow(0 0 11px #fff) drop-shadow(0 0 23px #ffad24)}
+.kt-finish{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:radial-gradient(closest-side,#fff8ba,#fff5adad,transparent)}
+.kt-finish svg{height:214px;width:310px;filter:drop-shadow(0 8px 4px #9d562a4f)}
+.kt-finish i{position:absolute;top:28%;left:8%;width:31px;height:49px;background:#fffcd4;clip-path:polygon(0 50%,37% 39%,50% 0,63% 39%,100% 50%,63% 61%,50% 100%,37% 61%)}
+.kt-finish i:nth-child(3){left:86%;top:16%;animation-delay:.2s}
+.kt-finish i:nth-child(4){left:79%;top:68%;animation-delay:.4s}
+.kt-pantry{position:absolute;left:312px;top:559px;width:576px;height:158px;border:5px solid #924c30;background:linear-gradient(#efab68,#ffd891);border-radius:31px;box-shadow:inset 0 0 0 6px #ffdc9e,inset 0 0 0 9px #cb7643,0 7px #a55130,0 13px #6d33253d;display:flex;align-items:center;gap:9px;padding:12px 17px}
+.kt-pantry h2{width:45px;writing-mode:vertical-rl;letter-spacing:6px;font-size:24px;line-height:44px;text-shadow:0 2px #ffd994}
+.kt-item{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;background:#fff9df;border-radius:21px;height:120px;box-shadow:inset 0 -6px #ffd690,0 4px #a9623b;border:2px solid #c37643;touch-action:none;cursor:grab}
+.kt-item svg{width:106px;height:79px;filter:drop-shadow(0 4px #a2532e26)}
+.kt-item span{font-size:22px;line-height:30px;margin-bottom:5px}
+.kt-item b{color:#bc4f28;font-size:24px}
+.kt-empty svg{opacity:.45;filter:grayscale(.52)}
+#kt-ghost{position:absolute;top:0;left:0;width:104px;height:94px;z-index:6;pointer-events:none;filter:drop-shadow(0 8px 5px #84382366)}
+#kt-chef{position:absolute;top:192px;left:889px;width:278px;height:278px;border-radius:45%}
+#kt-work .kt-guide{outline:5px dashed #fff;outline-offset:2px;filter:drop-shadow(0 0 10px #ffa722)}
+#kt-say{position:absolute;z-index:1;top:136px;left:892px;width:271px;padding:14px 3px;text-align:center;font-size:24px;background:#fffdf1;border:4px solid #a9613c;box-shadow:0 4px #c97544;border-radius:32px}
+#kt-say::after{content:"";position:absolute;bottom:-12px;left:122px;background:#fffdf1;width:18px;height:18px;transform:rotate(45deg);border-bottom:4px solid #a9613c;border-right:4px solid #a9613c}
+.kt-tools{position:absolute;top:470px;left:915px;width:227px;display:flex;flex-direction:column;gap:15px}
+.kt-tools button{padding-inline:4px;font-size:28px;min-height:69px}
+.kt-tools button:disabled{opacity:1;filter:saturate(.35);color:#9b7659}
+#kt-stir{min-height:78px}
+#kt-undo svg{width:29px;height:29px}
+#kt-feed:enabled{color:#fff;text-shadow:0 2px #8c3542;background:linear-gradient(#ff9990,#f36561);box-shadow:inset 0 5px #ffcbc1,inset 0 -6px #dd474d,0 6px #933d27,0 9px #74391933}
+#kt-work #pal-toast{bottom:auto;top:120px;z-index:4}
+@media(prefers-reduced-motion:no-preference){
+ .kt-drop{animation:ktDrop .41s ease-out}
+ .kt-turn{transform-origin:232px 102px;animation:ktTurn .47s ease-in-out}
+ .kt-swirl{animation:ktSwirl .42s ease-in-out}
+ .kt-ready{animation:ktGlow .83s ease-in-out infinite alternate}
+ .kt-recipe[aria-pressed=true] svg{animation:ktLift 2.7s ease-in-out infinite}
+ .kt-item:active svg{transform:translateY(-7px) rotate(-8deg)}
+ .kt-finish svg,#kt-chef.is-petted{animation:ktServe .62s ease-out}
+ #kt-chef.kt-excited .kitty-head{animation:kitCheer 1.18s ease-in-out infinite}
+ #kt-chef:not(.is-petted,.kt-excited) .kitty-head{animation:kitCurious 7.4s ease-in-out infinite}
+ #kt-work .kt-guide{animation:ktNudge .52s ease-in-out 3}
+ .kt-finish i{animation:ktStar 1.3s ease-in-out infinite}
+ #kt-hint.kt-warn{animation:ktOops .31s ease-out}
+}
+@keyframes ktDrop{0%{transform:translateY(-94px) rotate(25deg) scale(.44)}58%{transform:translateY(12px) scale(1.18,.83)}79%{transform:translateY(-8px)}}
+@keyframes ktLift{0%,100%{transform:rotate(-3deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+@keyframes ktTurn{32%{transform:translate(-98px,-7px) rotate(-31deg)}70%{transform:translate(29px,6px) rotate(12deg)}}
+@keyframes ktSwirl{30%{transform:translate(-42px,-15px) rotate(-21deg)}70%{transform:translate(37px,5px) rotate(22deg)}}
+@keyframes ktGlow{to{box-shadow:inset 0 -7px #ff9828,0 5px #a3592b,0 0 0 5px #fff098,0 0 19px 10px #ffeb66}}
+@keyframes ktServe{0%{transform:scale(.78,.73)}45%{transform:translateY(-24px) scale(1.09) rotate(-6deg)}80%{transform:scale(.99,.95) rotate(3deg)}}
+@keyframes ktStar{0%,100%{transform:scale(.2)}48%{transform:rotate(30deg) scale(1.25)}}
+@keyframes ktOops{30%{margin-left:-7px}70%{margin-left:7px}}
+@keyframes ktNudge{50%{transform:translateY(-7px)}}

@@ -1,0 +1,57 @@
+[data-page=river]{overflow:hidden;touch-action:none;background:#78d3e2}
+[data-page=river] canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+[data-page=river] .narrate{top:29px;right:133px}
+[data-page=river]:not([data-river-view=run]) :is(.river-controls,.river-pause,.river-hud),
+[data-page=river][data-river-view=finish] .narrate,.river-stop[hidden],.river-result[hidden]{display:none}
+.river-sign{position:absolute;top:20px;left:50%;transform:translateX(-50%) rotate(-3deg);text-align:center;pointer-events:none}
+.river-sign h1{position:relative;color:#126477;filter:drop-shadow(0 5px #075b68) drop-shadow(0 4px #41497b55);font-weight:1000;font-size:64px;letter-spacing:6px;line-height:1.15}
+.river-sign h1::before{position:absolute;inset:0;content:"滑叶水道";color:#fff9df;-webkit-text-stroke:12px #fff9df;z-index:-1}
+.river-sign p{display:inline-block;background:#137967;border:3px solid #fffee1;border-radius:30px;box-shadow:0 4px #245252;padding:4px 20px;margin-top:11px;color:#fffde8;font-size:22px;letter-spacing:1px}
+.river-routes{position:absolute;left:45px;right:45px;bottom:48px;display:flex;gap:26px}
+.river-route{--rim:#247057;--drop:#75c977;--tint:#dcffbd;flex:1;display:grid;grid-template-columns:79px 1fr;place-items:center start;text-align:left;background:linear-gradient(#fffdf2 8%,var(--tint));color:var(--rim);border:4px solid var(--rim);border-radius:68px 34px 68px 34px;padding:14px 13px 17px 23px;box-shadow:inset 0 5px white,inset 0 -8px var(--drop),0 6px var(--rim),0 11px #2244674f}
+.river-route:nth-child(2){--rim:#904747;--drop:#ff9080;--tint:#ffe1c1}
+.river-route:nth-child(3){--rim:#514485;--drop:#9e88ea;--tint:#e3e3ff}
+.river-route:disabled{--rim:#455f77;--drop:#a6bcd4;--tint:#d9e6f3;opacity:1}
+.river-route em{grid-row:span 3;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:3px solid var(--rim);background:var(--drop);box-shadow:inset 0 4px #ffffff99,0 4px var(--rim);color:white;font:900 38px/1 sans-serif;text-shadow:0 3px var(--rim)}
+.river-route em svg{width:37px;height:37px}
+.river-route b{font-size:29px;letter-spacing:1px}
+.river-route small{font-size:19px;line-height:1.6;white-space:nowrap}
+.river-medals{display:inline-flex;gap:3px;color:#d6dcdf;font-size:32px;line-height:1.12;vertical-align:middle}
+.river-medals i{font-style:normal;-webkit-text-stroke:1.7px #8d9499}
+.river-medals i.lit{color:#ffdb34;-webkit-text-stroke-color:#bc6717;text-shadow:0 2px #f9aa13}
+.river-hud,.river-stop,.river-result{position:absolute;background:#fffdebf7;border:4px solid #225565;color:#174e5e;box-shadow:inset 0 -5px #e8cc8f,0 5px #235364,0 10px #22446742}
+.river-hud{left:262px;right:262px;top:25px;height:76px;display:flex;align-items:center;justify-content:space-between;border-radius:44px;pointer-events:none;padding:0 25px 12px;font-size:26px;font-variant-numeric:tabular-nums}
+.river-hud b{font-size:25px}
+#river-count{color:#aa580a}
+#river-gates{color:#9d4464}
+#river-score{color:#137966;min-width:99px;text-align:right}
+.river-line{position:absolute;bottom:10px;left:5%;right:5%;height:9px;overflow:hidden;border-radius:8px;background:#b7dcd8}
+.river-line i{display:block;width:100%;height:100%;transform-origin:left;border-radius:inherit;background:linear-gradient(90deg,#1489af,#37ceac,#f7b048)}
+.river-pause{position:absolute;top:34px;left:136px;min-height:65px;padding:0 21px 4px;font-size:25px}
+.river-controls{position:absolute;inset:0;pointer-events:none}
+.river-controls :is(#stick,#hop,#dash){pointer-events:auto}
+.river-controls #stick::before,.river-controls #stick::after{content:"";position:absolute;border:12px solid transparent;border-right:16px solid #fff9d6;left:-3px}
+.river-controls #stick::after{left:auto;right:-3px;transform:rotate(180deg)}
+.river-controls #dash.tired{font-size:23px;color:#1c4456;opacity:.89}
+#river-ready,#river-feedback,#river-text{position:absolute;color:#fffbe1;text-align:center}
+#river-ready{left:0;right:0;top:211px;font-size:82px;letter-spacing:5px;-webkit-text-stroke:3px #16606d;text-shadow:0 6px #145d69}
+#river-feedback{top:143px;left:32px;background:#164961ce;font-size:24px;border-radius:25px;padding:9px 18px;border:2px solid #d4f9eb}
+#river-feedback:empty,#river-ready:empty{display:none}
+#river-text{left:565px;transform:translateX(-50%);bottom:27px;width:max-content;max-width:606px;border-radius:40px;border:3px solid #f4ffdfdf;padding:10px 24px;color:#fffce7;background:#123f50dc;font-size:24px}
+#river-text.waiting{left:250px;bottom:86px;transform:none;background:#fff7ca;color:#125264;border-color:#276477;box-shadow:0 4px #104d63;font-size:26px}
+#river-text.waiting::before{content:"◀";margin-right:10px;color:#dd6526}
+.river-stop,.river-result{left:50%;margin-left:-289px;width:578px;bottom:24px;border-radius:42px;padding:16px 23px 24px;text-align:center;animation:river-rise .34s ease-out}
+.river-stop{top:204px;bottom:auto;padding:35px 23px}
+.river-stop h2,.river-result h2{font-size:36px}
+.river-result .river-medals{font-size:43px;margin-left:6px}
+.river-stop p,.river-result p{font-size:25px;margin-top:10px}
+.river-result p b{color:#c25527}
+.river-result small{display:block;font-size:21px;margin-top:5px}
+.river-result aside{margin-top:6px;color:#116657;font-size:22px}
+.river-result{padding-block:11px 19px}
+.river-result p{margin-top:5px}
+.river-stop>div,.river-result>div{display:flex;justify-content:center;gap:23px;margin-top:18px}
+.river-result>div{margin-top:12px}
+.river-stop :is(.white,.go),.river-result :is(.white,.go){font-size:28px;padding-inline:29px;min-height:70px}
+@keyframes river-rise{from{transform:translateY(33px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.river-stop,.river-result{animation:none}}

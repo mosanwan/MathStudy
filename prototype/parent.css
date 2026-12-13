@@ -1,0 +1,31 @@
+/* 亲子共用设备。固定数字键盘保持横屏，不依赖安卓输入法。 */
+.pg-panel{width:984px;min-height:545px;padding:59px 69px 49px 49px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.pg-side{width:420px}
+.pg-cat{width:149px;height:140px;margin:0 auto 14px}
+.pg-cat svg{width:100%;height:100%}
+.pg-side h2{font-size:39px}
+#pg-tip{min-height:75px;line-height:1.5;margin-top:11px;font-size:21px}
+.pg-dots{display:flex;gap:14px;justify-content:center;background:#fae9d6;border:3px solid #dfb398;border-radius:32px;padding:18px 26px;width:max-content;margin:5px auto 20px}
+.pg-dots i{display:block;width:28px;height:28px;border:3px solid #a06c57;border-radius:50%;background:#fffdf4}
+.pg-dots i.full{background:#157970;border-color:#14605a}
+#pg-error{color:#ac3a4d;min-height:35px;font-size:21px}
+.pg-keys{display:grid;grid-template-columns:repeat(3,107px);gap:19px 16px;margin:29px 15px 0 0}
+.pg-keys button.white,.pg-keys button.go{min-height:84px;border-radius:28px;padding:0 5px 5px;font-size:35px}
+.pg-keys button[data-act=pin-del],.pg-keys button.go{font-size:26px}
+.pg-keys button:disabled,.pg-counter button:disabled,.pg-budget button:disabled{opacity:.55;filter:saturate(.55)}
+.pg-settings{width:1050px;padding:34px 42px 48px;gap:24px}
+.pg-grid{display:grid;grid-template-columns:414px 1fr;gap:40px;align-items:center}
+.pg-grid h3{font-size:29px;letter-spacing:1px;color:#22655f}
+.pg-budget{background:#e3f5e7;border:3px solid #79bbae;border-radius:36px;padding:24px 8px}
+.pg-budget p{margin:10px 0;font-size:21px;color:#235f58}
+.pg-budget small{font-size:19px;line-height:1.62;display:block;margin-top:20px;color:#356459}
+.pg-budget button.go{margin-top:10px;min-width:263px}
+.pg-counter{display:flex;align-items:center;justify-content:center;gap:10px;margin:19px 0 17px}
+.pg-counter button.white{font-size:39px;height:76px;width:85px;padding:0 4px 7px}
+#pg-max{width:98px;color:#a14158;font-size:63px;line-height:1.28}
+.pg-options{text-align:left;display:grid;gap:17px}
+.pg-options .slider{font-size:23px}
+.pg-options input{width:294px;min-width:0}
+.pg-options output{text-align:right;font-size:23px;width:45px}
+.pg-options>div{display:grid;grid-template-columns:1.3fr 1fr;gap:19px;margin-top:8px}
+.pg-options button.white,.pg-options button.go{font-size:24px;min-height:76px;padding:0 9px 4px}

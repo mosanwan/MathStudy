@@ -1,0 +1,100 @@
+/* 判题时，计分栏保留在顶部。中间的横幅和水花都随本题一起卸载。 */
+.catch-layer { position:absolute; inset:0; z-index:2; pointer-events:none }
+.catch-layer:not(:empty) ~ .fish-sum { visibility:hidden }
+.catch-layer:not(:empty) ~ .shoal { pointer-events:none }
+.catch-layer:not(:empty) ~ .shoal .fish:not(.got,.miss) { opacity:.32; animation-play-state:paused }
+.cat-raft { transition:left .25s ease-out }
+.cat-raft.catch-hit,.cat-raft.catch-miss { left:-7px }
+.catch-banner {
+  position:absolute; left:255px; top:141px; width:690px; height:174px;
+  display:grid; grid-template-columns:135px 1fr; align-items:center;
+  padding:0 25px 5px 17px; text-align:center;
+  border:6px solid var(--edge); border-radius:63px;
+  background:linear-gradient(#fffef1,var(--tint));
+  box-shadow:inset 0 -8px var(--shade),inset 0 5px #fff,0 7px var(--edge),0 17px #304c592b;
+  animation:catch-pop .38s cubic-bezier(.16,.8,.26,1.34) both;
+}
+.catch-good { --edge:#24786c; --tint:#c5ffdc; --shade:#91e4c7; color:#145f54 }
+.catch-loss { --edge:#9f4254; --tint:#ffd2c9; --shade:#ffa39c; color:#9d304a }
+.catch-banner b { display:block; font-size:53px; text-shadow:0 3px #fff; letter-spacing:1px }
+.catch-banner p { font-size:26px; line-height:1.35; margin-top:5px; color:#66423a }
+.catch-badge { position:relative; width:125px; height:124px }
+.catch-badge svg { filter:drop-shadow(0 5px #622d351e) }
+.catch-good .catch-badge svg { animation:catch-star .63s ease-out both }
+.heart-left,.heart-right { transform-origin:56px 60px; animation:catch-crack .65s .13s ease-in-out both }
+.heart-left { --drift:-8px; --tilt:-13deg; transform:translate(-8px,3px) rotate(-13deg) }
+.heart-right { --drift:8px; --tilt:13deg; transform:translate(8px,3px) rotate(13deg) }
+.catch-badge i {
+  position:absolute; left:56px; top:54px; width:13px; height:15px;
+  border-radius:3px; opacity:0; background:#ed677b;
+  animation:catch-fragment .76s .32s ease-out;
+}
+.catch-good .catch-badge i { background:#ffa43b }
+.fishing-top [data-lost="0"] svg:nth-child(1),
+.fishing-top [data-lost="1"] svg:nth-child(2),
+.fishing-top [data-lost="2"] svg:nth-child(3) { animation:catch-lost .75s ease-out }
+
+.shoal .fish.got,.shoal .fish.miss,.shoal .fish.escaped { animation:none; opacity:1 }
+.shoal .fish.got svg { animation:catch-leap 1.25s ease-in-out both }
+.shoal .fish.miss svg { animation:catch-dive .8s ease-in forwards }
+.shoal .fish.escaped svg { visibility:hidden }
+.shoal .fish.escaped { opacity:.58 }
+.fish.got b,.fish.miss b,.fish.escaped b {
+  position:relative; background:#ffe0d6; border-color:#9f4254; color:#952d44;
+  box-shadow:0 5px #9f4254; padding-right:60px;
+}
+.fish.got b { background:#d4ffdf; color:#185d4e; border-color:#226a59; box-shadow:0 5px #226a59 }
+.fish.got b:after,.fish.miss b:after,.fish.escaped b:after {
+  content:"×"; background:#ab3c53; position:absolute; right:10px; top:11px;
+  width:38px; height:38px; font-size:31px; line-height:36px; color:white; border-radius:50%;
+}
+.fish.got b:after { content:"✓"; background:#247660 }
+.catch-splash { position:absolute; top:541px; width:0; height:0 }
+.catch-splash:before,.catch-splash:after {
+  content:""; position:absolute; left:-156px; top:-38px; width:298px; height:60px;
+  opacity:0; border:7px solid #edfffa; border-radius:50%;
+  box-shadow:0 4px #2894a955; animation:catch-wave .93s var(--delay) ease-out;
+}
+.catch-splash:after { animation-delay:calc(var(--delay) + .19s); border-width:5px }
+.catch-splash i {
+  position:absolute; left:-11px; top:-20px; width:23px; height:30px;
+  opacity:0; border:3px solid #f6fffc; background:#8fe8ff;
+  border-radius:70% 50% 68% 31%; box-shadow:0 3px #1286ac4d;
+  animation:catch-drop .78s calc(var(--delay) + var(--lag)) ease-out;
+}
+@keyframes catch-pop { from { transform:translateY(-16px) scale(.77); opacity:0 } to { transform:none; opacity:1 } }
+@keyframes catch-star { 0% { transform:rotate(-38deg) scale(.5) } 58% { transform:rotate(12deg) scale(1.13) } }
+@keyframes catch-crack {
+  0% { transform:translate(0) rotate(0) } 22% { transform:scale(1.08) }
+  63% { transform:translate(var(--drift),-10px) rotate(var(--tilt)) }
+  100% { transform:translate(var(--drift),3px) rotate(var(--tilt)) }
+}
+@keyframes catch-fragment {
+  from { transform:scale(.35); opacity:0 }
+  25% { opacity:1 }
+  to { transform:translate(var(--x),var(--y)) rotate(162deg) scale(.65); opacity:0 }
+}
+@keyframes catch-lost { 30% { transform:scale(1.45) rotate(-15deg) } 60% { transform:scale(.64) } }
+@keyframes catch-dive {
+  13% { transform:translate(-18px,-11px) rotate(-13deg) }
+  27% { transform:translate(19px,-21px) rotate(10deg) }
+  43% { transform:translate(-7px,-30px) rotate(-12deg) }
+  63% { transform:translate(-42px,4px) rotate(-32deg) }
+  100% { transform:translate(-113px,90px) rotate(-49deg) scale(.24); opacity:0 }
+}
+@keyframes catch-leap {
+  14% { transform:translate(21px,22px) rotate(8deg) }
+  43% { transform:translate(-18px,-100px) rotate(16deg) scale(1.09) }
+  72% { transform:translate(-48px,-2px) rotate(-9deg) }
+  100% { transform:translate(-48px,-20px) rotate(4deg) }
+}
+@keyframes catch-wave { from { opacity:1; transform:scale(.22) } to { opacity:0; transform:scale(1.38) } }
+@keyframes catch-drop {
+  0% { opacity:1; transform:scale(.55) }
+  49% { opacity:1; transform:translate(var(--dx),var(--dy)) rotate(32deg); animation-timing-function:ease-in }
+  100% { opacity:0; transform:translate(calc(var(--dx) * 1.23),5px) scale(.34) }
+}
+@media(prefers-reduced-motion:reduce) {
+  .fish.miss svg { visibility:hidden }
+  .catch-splash,.catch-badge i { display:none }
+}

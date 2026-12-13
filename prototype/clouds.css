@@ -1,0 +1,42 @@
+[data-page=clouds]{overflow:hidden;touch-action:none;background:#9ee9ff}
+[data-page=clouds] canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+[data-page=clouds] .narrate{top:29px;right:133px}
+[data-page=clouds][data-cloud-view=finish] .narrate,.cloud-result[hidden],
+[data-page=clouds][data-cloud-view=finish] :is(.cloud-hud,.cloud-controls,.cloud-reset){display:none}
+.cloud-sign{position:absolute;top:22px;left:50%;transform:translateX(-50%) rotate(-3deg);pointer-events:none;text-align:center}
+.cloud-sign h1{font-weight:1000;font-size:71px;line-height:1.2;color:#a04474;letter-spacing:6px;position:relative;filter:drop-shadow(0 5px #793f72) drop-shadow(0 4px #50488238)}
+.cloud-sign h1::before{content:"云朵乐园";position:absolute;inset:0;color:#fff9dd;-webkit-text-stroke:12px #fff9dd;z-index:-1}
+.cloud-sign p{font-size:23px;letter-spacing:2px;color:white;border-radius:33px;padding:5px 24px;background:#73509f;border:3px solid #fffbe3;box-shadow:0 4px #554173;margin-top:11px}
+.cloud-tickets{position:absolute;left:45px;right:45px;bottom:48px;display:flex;gap:24px}
+.cloud-ticket{--c:#ed7f85;--light:#ffebe2;--dark:#8d4355;flex:1;display:grid;align-items:center;grid-template-columns:87px 1fr;grid-template-rows:auto auto;text-align:left;padding:15px 14px 17px 22px;border:4px solid var(--dark);border-radius:34px;background:linear-gradient(#fffdf0 12%,var(--light));box-shadow:inset 0 5px white,inset 0 -8px var(--c),0 6px var(--dark),0 12px #32577a44;color:var(--dark)}
+.cloud-ticket:nth-child(2){--c:#59d0c3;--light:#dcfff6;--dark:#216679}
+.cloud-ticket:nth-child(3){--c:#ba90f3;--light:#f8ebff;--dark:#654385}
+.cloud-ticket:disabled{opacity:1;--c:#aebed5;--light:#e1ecfa;--dark:#53677b}
+.cloud-ticket em{display:grid;place-items:center;grid-row:span 2;width:67px;height:67px;border:3px solid var(--dark);color:white;background:var(--c);font:900 41px/1 sans-serif;border-radius:50%;box-shadow:inset 0 4px #ffffff88,0 4px var(--dark);text-shadow:0 3px var(--dark)}
+.cloud-ticket em svg{width:37px;height:37px}
+.cloud-ticket b,.cloud-ticket small{display:block;white-space:nowrap}
+.cloud-ticket b{font-size:29px;letter-spacing:2px}
+.cloud-ticket small{font-size:21px;line-height:1.5}
+.cloud-record,.cloud-prize,#cloud-bells{display:flex;gap:5px;align-items:center}
+.cloud-star{width:32px;height:32px;fill:#d8d8de;stroke:#958597;stroke-width:3px}
+.cloud-star.found{fill:#ffd53e;stroke:#bb5f19;filter:drop-shadow(0 2px #ff995f)}
+.cloud-hud,.cloud-result{position:absolute;border:4px solid #74405a;background:#fff9eaf7;color:#6f3956;box-shadow:inset 0 -5px #f0c491,0 5px #67324c,0 10px #423e6c38}
+.cloud-hud{pointer-events:none;left:270px;right:270px;top:29px;height:73px;border-radius:50px;display:flex;align-items:center;gap:15px;padding:0 21px 5px 25px;font-size:26px}
+.cloud-distance{flex:1;overflow:hidden;height:21px;border-radius:14px;background:#efdad4;box-shadow:inset 0 3px #d3b7b4}
+.cloud-distance i{display:block;width:100%;height:100%;transform-origin:left;border-radius:inherit;background:linear-gradient(90deg,#ed7392,#ffa24b,#f8d649,#50ccba)}
+#cloud-bells .cloud-star{width:42px;height:42px}
+#cloud-bells .found{animation:cloud-swing .48s ease-out}
+.cloud-reset{position:absolute;top:34px;left:136px;font-size:25px;min-height:65px;padding:0 21px 4px}
+.cloud-controls{position:absolute;inset:0;pointer-events:none}
+.cloud-controls :is(#stick,#dash,#hop){pointer-events:auto}
+#cloud-message{position:absolute;bottom:37px;left:565px;transform:translateX(-50%);width:max-content;max-width:605px;border:3px solid #fff3ddde;border-radius:31px;padding:12px 23px;text-align:center;background:#42345ad9;color:#fffbe5;font-size:24px;line-height:1.38}
+.cloud-result{bottom:30px;width:565px;left:50%;margin-left:-282px;border-radius:38px;padding:16px 26px 25px;text-align:center;animation:cloud-rise .4s ease-out}
+.cloud-result h2{font-size:37px}
+.cloud-prize{justify-content:center;gap:9px}
+.cloud-prize .cloud-star{width:51px;height:51px;animation:cloud-swing .52s ease-out}
+.cloud-result p{margin:9px 0 13px;font-size:23px}
+.cloud-result>div{display:flex;justify-content:center;gap:24px}
+.cloud-result :is(.go,.white){min-height:70px;padding-inline:30px;font-size:28px}
+@keyframes cloud-swing{0%{transform:rotate(-22deg) scale(.52)}62%{transform:rotate(10deg) scale(1.12)}}
+@keyframes cloud-rise{from{transform:translateY(27px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cloud-result,#cloud-bells .found,.cloud-prize .cloud-star{animation:none}}

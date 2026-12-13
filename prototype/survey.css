@@ -1,0 +1,175 @@
+/* 校园实践画报。纸面坐标与游戏的 1200 × 750 画布一致。 */
+[data-page=survey] {background:linear-gradient(#80d4f2,#c2f8e5 25%,#56bc96);overflow:hidden}
+[data-page=survey] .narrate{top:29px;right:135px}
+#sv-lab,.sv-bg{position:absolute;inset:0;overflow:hidden}
+#sv-lab{--leaf:#207760;--ink:#61361f;color:var(--ink)}
+#sv-lab [hidden]{display:none}
+.sv-bg{pointer-events:none}
+.sv-top,.sv-talk,.sv-bar,.sv-note,#sv-meter,.sv-bin strong,.sv-tray,.sv-tray-row,.sv-bin div,.sv-record,.sv-stock,.sv-dots,.sv-camp,.sv-trip,.sv-tools,.sv-roads,.sv-measure-row,.sv-fabric,.sv-guests,.sv-compare,.sv-example{display:flex;align-items:center;justify-content:center}
+.sv-top,.sv-talk,.sv-friend,.sv-board,.sv-bar{position:absolute}
+.sv-top{top:23px;left:229px;width:705px;height:76px;background:linear-gradient(#ffeab7,#ffc574);border:4px solid #884624;border-radius:30px;box-shadow:inset 0 6px #fff4d5,inset 0 -5px #eca05c,0 6px #a3532f,0 12px #2d81743d;justify-content:space-between;padding:0 30px}
+.sv-top h1{font-size:34px;letter-spacing:3px;text-shadow:0 3px #fff5c8;color:#7b401c}
+.sv-top:after,.sv-top:before{content:'';position:absolute;top:-38px;left:45px;height:42px;width:10px;border:3px solid #89462a;background:#d48a4c;border-radius:12px}
+.sv-top:after{left:auto;right:45px}
+#sv-meter{gap:12px}
+#sv-meter b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffefbf;border:3px solid #b8773d;color:#91532d;font-size:23px}
+#sv-meter .here{background:#d55633;border-color:#ac4528;box-shadow:0 0 0 4px #fff6cf;color:white}
+#sv-meter .passed{background:#278568;border-color:#1e6854;color:#fffbd7}
+.sv-talk{top:118px;left:215px;width:931px;height:82px;flex-direction:column;gap:2px;background:#fffef2;border-radius:28px;border:4px solid #90552b;box-shadow:0 5px #85482835;white-space:nowrap}
+.sv-talk:before{content:'';position:absolute;left:-13px;width:19px;height:19px;border:4px solid #90552b;border-top:0;border-right:0;background:#fffef2;transform:rotate(45deg)}
+.sv-talk h2{font-size:29px;color:#134f4d}
+.sv-talk p{font-size:22px;color:#8c5128}
+.sv-talk .good{color:#15764e}
+.sv-talk .retry{color:#ab3627}
+.sv-friend{left:77px;top:89px;width:124px;height:124px;pointer-events:none;filter:drop-shadow(0 6px #205e5533);z-index:1}
+.sv-board{left:50px;top:224px;width:1100px;height:370px;border-radius:28px;background:#fff8e2;box-shadow:0 0 0 6px #ffdd95,0 0 0 10px #9f562e,0 7px 0 10px #803f28,0 25px #2d654432}
+.sv-bar{left:30px;width:1140px;top:615px;height:118px;gap:24px;color:#723a1e}
+.sv-bar .go,.sv-bar .white{min-height:78px;padding-inline:30px;font-size:29px}
+.sv-note{background:#fffbdf;border:4px solid #984d2b;border-radius:25px;padding:13px 23px;font-size:26px;box-shadow:0 5px #15604833}
+.sv-bar .sv-dir{width:100px;font-size:34px}
+#sv-lab .sv-flash{outline:5px dashed #e95832;outline-offset:2px;box-shadow:0 0 20px 8px #ffc21f97;z-index:3}
+#sv-work.finished .sv-board{pointer-events:none}
+#sv-ghost{position:absolute;pointer-events:none;left:0;top:0;z-index:7;filter:drop-shadow(0 12px 7px #75392b69)}
+.sv-ghost-fruit{width:87px;height:87px}
+.sv-ghost-rule{width:210px;height:68px}
+
+/* 果摊、果筐和可盖章的统计图 */
+.sv-table{display:grid;grid-template-columns:645px 1fr;gap:20px;padding:20px;background:repeating-linear-gradient(90deg,#ffeaba 0 14px,#fff1cf 14px 28px)}
+.sv-tray{align-content:center;gap:13px;flex-wrap:wrap;border:4px solid #aa5b33;border-radius:24px;background:#fffef5;box-shadow:inset 0 6px #ffe5ad;min-width:0;padding:15px}
+.sv-tray-row{width:100%;height:139px;justify-content:flex-start;gap:6px}
+.sv-tray-row:first-child{border-bottom:3px dashed #dda461}
+.sv-tray-row b{font-size:20px;writing-mode:vertical-lr;letter-spacing:3px;color:#955529}
+.sv-tile,.sv-empty{width:100px;height:111px;border:3px solid #f2d18d;border-radius:22px;background:#fff7d9;display:grid;place-items:center;touch-action:none}
+.sv-empty{border-style:dashed;opacity:.42}
+.sv-tray-split .sv-tile,.sv-tray-split .sv-empty{width:89px;height:102px}
+.sv-tile.selected{border-color:#e69027;background:#fff2a6;box-shadow:0 0 0 4px #ffc347,0 8px 0 #93502d36}
+.sv-fruit{width:82px;height:82px;display:block;pointer-events:none}
+.sv-fruit.small{width:51px;height:51px}
+.sv-bins{display:grid;gap:20px;grid-template-rows:1fr 1fr;padding-bottom:6px}
+.sv-bins.sv-split{grid-template-columns:1fr 1fr}
+.sv-bin{background:repeating-linear-gradient(75deg,#edaa5d 0 13px,#f9c677 13px 22px);border:4px solid #90512e;border-radius:24px 24px 39px 39px;box-shadow:inset 0 7px #ffe19b,inset 0 -7px #e08d47,0 5px #a35a30;min-width:0;padding:8px}
+.sv-bin strong{background:#fff1c7;border:3px solid #a65c29;border-radius:20px;padding:4px 13px;font-size:23px;width:max-content;margin:0 auto}
+.sv-bin div{height:77px;border-radius:22px;background:#ab5f325e;margin-top:5px;pointer-events:none}
+.sv-bin .sv-fruit{width:52px;height:52px}
+.sv-bin .sv-fruit.small{width:36px;height:36px}
+.sv-chart{padding:9px 30px;background:repeating-linear-gradient(#fff8e0 0 21px,#f7e9c8 21px 22px)}
+.sv-record{height:88px;gap:22px;border-bottom:2px dashed #cf9f5e;border-radius:15px}
+.sv-record:last-child{border:0}
+.sv-record b{width:125px;text-align:center;border:3px solid #cf9162;background:#fff1c4;color:#803b29;border-radius:20px;font-size:24px;padding:8px 0}
+.sv-stock{width:215px}
+.sv-stock .sv-fruit{width:68px;height:68px}
+.sv-stock .sv-fruit.small{width:43px;height:43px}
+.sv-dots{width:470px;gap:7px;border-radius:18px}
+.sv-dots i{display:block;width:68px;height:66px;border:3px solid #e9bc74;border-radius:15px;background:#fffef1;padding:4px}
+.sv-remove,.sv-record strong{display:grid;place-items:center;border-radius:50%;width:62px;height:62px;font-size:32px}
+.sv-remove{background:#fce2a2;color:#864626;border:3px solid #a66331;box-shadow:0 4px #ac6338}
+.sv-record strong{color:#176956;background:#dcf4cc}
+
+/* 方向盘随地图转动，方向文字一直保持正立 */
+.sv-camp{justify-content:space-between;background:#fff1bf}
+.sv-map{position:relative;border-radius:27px;width:716px;height:370px;background:linear-gradient(#abde91,#a0d68a)}
+.sv-spot{position:absolute;transform:translate(-50%,-50%);width:88px;height:84px;display:grid;place-items:center}
+.sv-spot i{position:absolute;top:-2px;width:74px;height:60px}
+.sv-spot b{position:absolute;bottom:-3px;padding:2px 8px;border-radius:14px;background:#fff8d9;border:2px solid #91552a;font-size:18px;white-space:nowrap}
+.sv-spot span{border:3px solid #bb8144;width:37px;height:37px;border-radius:50%;background:#fff9d9;box-shadow:0 4px #95522666,inset 0 0 0 4px #ffe3a1}
+.sv-walker{position:absolute;top:-16px;width:76px;height:76px;z-index:2;filter:drop-shadow(0 6px 3px #73361445)}
+.sv-sun{position:absolute;width:69px;height:65px;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 0 8px #ffef85)}
+.sv-sun b{position:absolute;bottom:-2px;font-size:15px;background:#fff4cd;border-radius:10px;padding:0 7px}
+.sv-pos0{top:0;left:325px}
+.sv-pos1{top:151px;right:0}
+.sv-pos2{bottom:1px;left:325px}
+.sv-pos3{top:151px;left:0}
+.sv-orient{width:380px;height:370px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.sv-dial{position:relative;display:block;width:229px;height:229px;border:5px solid #995329;border-radius:50%;background:radial-gradient(circle,#fffbdc 43%,#f1bb60 44%,#ffecac 46%);box-shadow:0 5px #ae6639,inset 0 5px #fff7cf}
+.sv-dial b{position:absolute;display:grid;place-items:center;width:43px;height:43px;font-size:28px;line-height:1;color:#23564c}
+.sv-dial b.east{color:#b33920}
+.sv-dial b:nth-child(1){top:0;left:88px}
+.sv-dial b:nth-child(2){top:88px;right:0}
+.sv-dial b:nth-child(3){bottom:0;left:88px}
+.sv-dial b:nth-child(4){top:88px;left:0}
+.sv-dial i{position:absolute;inset:45px;display:block;background:linear-gradient(#db503b 50%,#2d957e 50%);clip-path:polygon(50% 0,62% 38%,85% 50%,62% 62%,50% 100%,38% 62%,15% 50%,38% 38%)}
+.sv-dial:after{position:absolute;content:'';inset:99px;border-radius:50%;background:#fff1bb;border:3px solid #91522c}
+.sv-orient>span{margin-top:7px;font-size:21px}
+.sv-trip{gap:8px}
+.sv-trip b{background:#fffbdf;width:48px;line-height:46px;text-align:center;border:2px solid #db9752;border-radius:13px;font-size:24px}
+.sv-trip .past{background:#cdecca;color:#247464}
+
+/* 花边工坊，折线段的长度都按 26 像素一厘米绘制 */
+.sv-tools,.sv-roads{gap:18px}
+.sv-box{width:335px;height:282px;border-radius:28px;border:4px solid #b96c34;background:#fff9d6;box-shadow:0 6px #98532c,inset 0 -8px #ffdf91;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:21px}
+.sv-box:nth-child(2){background:#e1f8cf;border-color:#56935d;box-shadow:0 6px #417a53,inset 0 -8px #bde998}
+.sv-box:nth-child(3){background:#ffeadf}
+.sv-box div{height:110px;max-width:311px}
+.sv-box b{font-size:31px}
+.sv-garden{position:relative;background:#e2f4c7;box-shadow:inset 0 0 0 3px #9dca77;border-radius:22px;width:520px;height:345px}
+.sv-garden.is-here{box-shadow:0 0 0 4px var(--road)}
+.sv-road-name{position:absolute;left:23px;top:15px;font-size:22px;background:var(--road);color:white;padding:5px 17px;border-radius:21px}
+.sv-edge,.sv-cm{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center}
+.sv-edge{border-radius:18px;z-index:2}
+.sv-edge i{display:grid;place-items:center;font-style:normal;border:3px solid var(--road);background:#fffcee;width:43px;height:43px;border-radius:50%;font-size:25px;color:var(--road)}
+.sv-snap{height:54px;position:absolute;transform-origin:8px 2px;transform:translate(-8px,10px) rotate(var(--angle));pointer-events:none;z-index:1}
+.sv-cm{border-radius:14px;background:#fffdea;border:2px solid var(--road);z-index:2;white-space:nowrap;font-size:20px;padding:2px 7px;pointer-events:none}
+.sv-cm0{margin-top:81px}
+.sv-cm1{margin-left:-53px}
+.sv-cm2{margin-top:-39px}
+.sv-one{display:inline-block;width:26px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);height:20px;background:linear-gradient(transparent 40%,var(--ink) 40% 60%,transparent 60%);margin-right:11px}
+.sv-tool{display:flex;align-items:center;justify-content:center;gap:15px;border-radius:25px;background:#fff1c6;box-shadow:inset 0 -6px #ffd176,0 6px #915328;border:4px solid #9a582a;width:375px;height:88px;touch-action:none;cursor:grab;font-size:23px}
+.sv-tool svg{width:210px}
+.sv-tool b{pointer-events:none}
+
+/* 同一块布印在等长的两行上 */
+.sv-body-tools .sv-box{width:243px}
+.sv-body-tools .sv-box div{width:194px;height:142px}
+.sv-cloth{padding:8px 18px;background:#fff7dd}
+.sv-measure-row{height:177px;justify-content:space-between;gap:15px}
+.sv-measure-row>b{width:75px;white-space:nowrap;color:#82442b;font-size:25px;text-align:center}
+.sv-helper{border-radius:24px;width:193px;height:127px;background:#e4f5ca;border:4px solid #4a905a;color:#185c46;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+button.sv-helper{box-shadow:0 6px #437553,inset 0 -7px #b6de90}
+.sv-measure-row:nth-child(2) .sv-helper{background:#ffedde;border-color:#b26546;color:#823f2e}
+.sv-measure-row:nth-child(2) button.sv-helper{box-shadow:0 6px #984526,inset 0 -7px #fbb884}
+.sv-helper strong{font-size:29px}
+.sv-helper span{font-size:21px}
+.sv-fabric{flex:1;position:relative;height:146px;background:repeating-linear-gradient(90deg,#ffffff22 0 11px,transparent 11px 22px),repeating-linear-gradient(0deg,#ffe2b8 0 11px,#f7d09c 11px 22px);border:3px solid #b0733b;border-radius:14px;justify-content:flex-start}
+.sv-fabric:before,.sv-fabric:after{position:absolute;content:'';left:0;right:0;top:19px;border-bottom:3px dashed #aa632d}
+.sv-fabric:after{top:auto;bottom:8px}
+.sv-hand{position:relative;height:125px;border-right:2px dashed #a46835}
+.sv-hand>svg{height:113px}
+.sv-hand b{position:absolute;bottom:-2px;right:10px;display:grid;place-items:center;width:33px;height:33px;font-size:21px;background:#fffde5;border-radius:50%;color:#864929;z-index:1}
+
+/* 彩带的左端一直贴 0，剪完一条就把余下的移到起点。 */
+.sv-ribbons{padding-top:9px;background:linear-gradient(#fff3cf,#fff9e6)}
+.sv-guests{gap:30px;height:189px;margin-bottom:18px}
+.sv-guest{position:relative;width:162px;height:170px}
+.sv-guest i{position:absolute;width:64px;height:50px;left:49px;bottom:21px;filter:drop-shadow(0 3px #8e392533)}
+.sv-guest b{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:21px;padding:3px 13px;background:#fffbe4;color:#884523;border:3px solid #c58740;font-size:21px}
+.sv-example{gap:26px;height:126px}
+.sv-example>div{width:166px;text-align:center;font-size:23px}
+.sv-example .sv-strip{width:145px;margin:0 auto 11px}
+.sv-strip,.sv-roll{height:48px;border-radius:6px;box-shadow:inset 0 0 0 3px #ba493c,inset 0 8px #ff9b74,inset 0 -8px #db5159,0 5px #8e472532;background:repeating-linear-gradient(125deg,#ff7762 0 13px,#ff8d70 13px 26px)}
+.sv-compare{justify-content:flex-start;height:67px;gap:19px;margin-left:68px}
+.sv-compare b{width:202px;font-size:25px;white-space:nowrap}
+.sv-compare:nth-child(2) .sv-strip{box-shadow:inset 0 0 0 3px #2c8368,inset 0 8px #7de6b8,inset 0 -8px #279781,0 5px #8e472532;background:repeating-linear-gradient(125deg,#49bda5 0 13px,#66d1b4 13px 26px)}
+.sv-compare .sv-strip[style="width:0px"]{height:0;box-shadow:none}
+.sv-ribbons.is-cut .sv-guests{height:138px;margin-bottom:0}
+.sv-ribbons.is-cut .sv-guest{width:134px;height:140px}
+.sv-ribbons.is-cut .sv-guest i{left:35px;bottom:14px}
+.sv-ribbons.is-cut .sv-compare{margin-top:64px}
+#sv-ribbon{touch-action:none;position:relative;margin:0 auto;width:1000px;height:216px;cursor:ew-resize}
+#sv-ribbon:focus-visible{outline:4px solid #1841ac;border-radius:18px}
+.sv-roll{position:absolute;left:20px;top:77px;height:44px}
+.sv-scale{position:absolute;width:1000px;height:80px;left:0;top:121px}
+#sv-scissors{position:absolute;width:66px;height:68px;top:29px;transform:translateX(-50%);pointer-events:none;z-index:3}
+#sv-scissors:after{content:'';position:absolute;left:31px;top:34px;height:57px;border-left:4px dashed #772532}
+#sv-scissors b{position:absolute;left:66px;top:6px;border-radius:17px;border:3px solid #a34d30;padding:1px 10px;background:#fff4c5;font-size:22px}
+#sv-mark{min-width:160px}
+
+@media(prefers-reduced-motion:no-preference){
+ .sv-friend.is-petted,.sv-hand:last-child,.sv-walker,.sv-guest.is-petted i,.sv-bin div .sv-fruit:last-child{animation:svBounce .35s ease-out both}
+ .sv-tile.selected,.sv-tool,.sv-sun,.sv-edge i,button.sv-helper{animation:svFloat 1.7s infinite ease-in-out}
+ .sv-dots i svg,.sv-snap>svg{animation:svStamp .3s ease-out both}
+ .sv-flash{animation:svGlow .72s ease-in-out 2}
+}
+@keyframes svBounce{0%{translate:0 5px;scale:1.04 .94}50%{translate:0 -12px;scale:.96 1.06}100%{translate:0;scale:1}}
+@keyframes svFloat{50%{translate:0 -4px}}
+@keyframes svStamp{0%{scale:1.28;opacity:.15}65%{scale:.94}100%{scale:1;opacity:1}}
+@keyframes svGlow{50%{filter:brightness(1.18)}}

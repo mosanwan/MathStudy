@@ -1,0 +1,26 @@
+[data-page=bowling]{overflow:hidden;touch-action:none}
+[data-page=bowling] canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+[data-page=bowling] [hidden]{display:none!important}
+[data-page=bowling] .narrate{right:133px;top:29px}
+.bw-title,.bw-card,#bw-win{position:absolute;text-align:center;background:#fff8e3;border:4px solid #814336;border-radius:36px;box-shadow:0 7px #8b453a,inset 0 -8px #f8d699;color:#754332}
+.bw-card{left:29px;top:205px;width:246px;padding:8px 4px 24px;transform:rotate(-3deg)}
+.bw-title{left:50%;top:13px;transform:translateX(-50%);display:flex;gap:16px;align-items:center;padding:9px 13px 13px 29px}
+.bw-title b,.bw-card b{display:block;font-size:32px;color:#b44758}
+.bw-title span{display:inline-block;font-size:23px;color:#fff7de;background:#227b77;padding:4px 24px;border-radius:25px}
+.bw-card p{font-size:21px}
+#bw-left{display:flex;gap:7px;align-items:center;justify-content:center;height:66px}
+#bw-left i{position:relative;background:linear-gradient(#fff 30%,#ff606f 30% 47%,#fff 47% 56%,#fa7a81 56% 63%,#fff 63%);width:18px;height:40px;border-radius:60% 60% 31% 31%;outline:2px solid #975449;transition:transform .24s,opacity .28s}
+#bw-left i.fallen{transform:translateY(8px) rotate(27deg);opacity:.28}
+#bw-prompt{left:auto;right:43px;top:205px;width:214px;padding-top:16px;font-size:24px;transform:rotate(3deg);line-height:1.53}
+#bw-hit{position:absolute;top:36%;left:50%;transform:translateX(-50%) rotate(-4deg);font-size:43px;color:#fffcee;background:#246f6ddf;padding:6px 30px 10px;border:4px solid white;border-radius:42px;box-shadow:0 6px #59333c85;pointer-events:none}
+#bw-hit.bw-wow{background:#db4b60ed;color:#fff8b1}
+#bw-energy{position:absolute;right:33px;bottom:211px;width:228px;height:28px;overflow:hidden;border:4px solid #794439;background:#824e3f;border-radius:30px;box-shadow:0 0 0 4px #fff}
+#bw-energy i{display:block;height:100%;background:linear-gradient(90deg,#65e6c5,#ffeb57,#ff7656);transform-origin:left;border-radius:30px}
+[data-page=bowling] #hop{right:45px;bottom:54px;width:139px;height:139px}
+[data-page=bowling] #hop.bw-hold{color:#8a293a;background:linear-gradient(#ffe1b6,#ff8178)}
+[data-page=bowling] #dash{right:217px;bottom:39px}
+#bw-win{width:575px;left:50%;top:183px;transform:translateX(-50%);padding:25px 14px 37px}
+#bw-win h2{color:#bd3b5e;font-size:43px}
+#bw-win p{margin:15px 0 20px;font-size:26px}
+#bw-win div{display:flex;gap:18px;justify-content:center}
+#bw-win button{font-size:27px}

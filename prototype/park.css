@@ -1,0 +1,37 @@
+[data-page=park]{background:radial-gradient(#ffffff54 3px,transparent 3.5px) 0 0/36px 36px,linear-gradient(#83dce6,#fbfbcb 74%,#a9de9c 74%)}
+[data-page=park] .narrate,[data-page=bells] .narrate{top:29px;right:135px}
+[data-page=park] header{text-align:center;color:#ac415e;font-size:44px;padding-top:23px;line-height:1.27;letter-spacing:4px;transform:rotate(-2deg);pointer-events:none}
+[data-page=park] header h1{position:relative;font-size:73px;filter:drop-shadow(0 6px #8d4c50)}
+[data-page=park] header h1::before{position:absolute;inset:0;content:"喵喵游乐场";color:#fffbea;-webkit-text-stroke:11px #fffbea;z-index:-1}
+.park-tickets{display:flex;gap:26px;position:absolute;inset:157px 55px 67px}
+.park-tile{flex:1;min-width:0;background:#fff4d7;padding:10px;border-radius:48px;border:5px solid #8a5044;overflow:hidden;display:flex;align-items:center;flex-direction:column;gap:10px;box-shadow:0 7px #774438,0 19px 3px #613c3738,inset 0 -8px #ffd399}
+.park-tile:nth-child(2){transform:translateY(-14px)}
+.park-art{position:relative;width:100%;height:279px;background:linear-gradient(#80dafa,#e3faff);overflow:hidden;border-radius:34px}
+.park-art>svg{width:100%;height:100%}
+.park-cat,.park-friend{position:absolute;width:172px;height:175px;left:74px;top:47px;filter:drop-shadow(0 6px #80434e3b);animation:park-float 2.6s infinite ease-in-out}
+.park-tile:nth-child(2) .park-cat{animation-delay:-.8s}
+.park-tile:nth-child(3) .park-cat{left:4px;top:75px;width:159px;height:164px;animation-delay:-1.3s}
+.park-friend{left:159px;top:95px;scale:-1 1;width:154px;height:156px}
+@keyframes park-float{50%{transform:translateY(-11px) rotate(-4deg)}}
+.park-art b{position:absolute;top:13px;left:12px;background:#754651ed;color:#fff4ae;font-size:22px;padding:5px 12px;border-radius:27px}
+.park-tile strong{font-size:39px;color:#924657}
+.park-tile>span{font-size:24px;color:#775246}
+.park-tile em{background:linear-gradient(#ffe779,#ffc84d);display:flex;align-items:center;gap:18px;font-size:28px;font-style:normal;border-radius:44px;padding:8px 42px;border:3px solid #924827;box-shadow:0 5px #874827,inset 0 -5px #ffa040;margin-top:9px}
+.park-tile em svg{width:25px;height:31px}
+[data-page=bells]{overflow:hidden;touch-action:none}
+[data-page=bells] canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+[data-page=bells] [hidden]{display:none!important}
+.bell-title,#bell-tip,#bell-finale{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.bell-title{display:flex;gap:18px;border-radius:43px;top:31px;background:#fffae6;padding:11px 14px 11px 32px;align-items:center;border:4px solid #885045;box-shadow:0 5px #794444}
+#bell-rings{background:#9d455d;border-radius:28px;padding:6px 24px;color:#ffffaf;min-width:79px;font-size:24px}
+#bell-tip{bottom:42px;background:#164459e5;color:#fff;border:3px solid #fffbd3;border-radius:40px;padding:11px 26px;font-size:23px;pointer-events:none}
+#bell-way,#bell-warn{position:absolute;pointer-events:none}
+#bell-way i{display:block;position:absolute;left:-31px;top:-22px;width:62px;height:44px;background:#ce4f61;clip-path:polygon(0 24%,52% 24%,52% 0,100% 50%,52% 100%,52% 76%,0 76%,12% 50%)}
+#bell-way{filter:drop-shadow(0 0 4px #fffdd7) drop-shadow(0 2px #fffdd7);animation:bell-beat .8s infinite alternate}
+#bell-warn{font-size:59px;color:#f63f4c;text-shadow:3px 3px #fff,-3px -3px #fff,-3px 3px #fff,3px -3px #fff;transform:translate(-50%,-60%)}
+@keyframes bell-beat{to{scale:1.17}}
+#bell-finale{bottom:33px;border:4px solid #8c4b40;background:#fffbeb;border-radius:32px;padding:18px 36px 24px;box-shadow:0 6px #80403b;text-align:center;font-size:24px}
+#bell-finale b{font-size:24px;color:#bd445c;line-height:2}
+#bell-finale>div{display:flex;gap:17px;justify-content:center;margin-top:5px}
+#bell-finale button{font-size:25px;min-height:64px}
+@media(prefers-reduced-motion:reduce){.park-cat,.park-friend,#bell-way{animation:none}}

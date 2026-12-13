@@ -1,0 +1,33 @@
+[data-page=facts]{background:radial-gradient(ellipse at bottom,#d1f1ac,transparent 75%),linear-gradient(#319e9f,#7ed9bd);color:#613b34}
+[data-page=facts] .narrate{right:135px;top:29px}
+.fl-top,.fl-top>div,.fl-key,.fl-foot,.fl-sheet{display:flex;align-items:center;justify-content:center;gap:16px}
+.fl-top{height:126px;gap:36px}
+.fl-top>div{background:#256c69;box-shadow:0 4px #155659;border-radius:38px;padding:6px;gap:5px}
+.fl-tab{font-size:26px;color:white;border-radius:31px;padding:11px 29px}
+.fl-tab[aria-pressed=true]{background:#ffdc78;color:#703f2c;box-shadow:inset 0 -4px #f4a855}
+.fl-sheet{position:absolute;inset:131px 43px 136px;padding:22px;border-radius:42px;background:#fff9e9;border:5px solid #814b38;box-shadow:inset 0 -9px #f5d49d,0 8px #653e33}
+.fl-sheet article{width:736px;text-align:center}
+.fl-key{justify-content:space-evenly;margin-bottom:22px;gap:5px}
+.fl-key span,.fl-sheet strong{font-size:20px;border-radius:24px;padding:8px 17px}
+.fl-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:11px 8px;margin:5px 0 18px}
+.fl-new{color:#67554d;background:#f4e7d3;--fl-edge:#cda788}
+.fl-growing{color:#275c79;background:#ceefff;--fl-edge:#6fb0cf}
+.fl-due{color:#9a3834;background:#ffd4c3;--fl-edge:#ed8270}
+.fl-known{color:#196152;background:#bcf0ce;--fl-edge:#6abf97}
+.fl-tile{min-width:0;height:56px;font-size:22px;border:2px solid var(--fl-edge);border-radius:15px;box-shadow:0 4px var(--fl-edge)}
+.fl-tile.fl-div{font-size:20px;white-space:nowrap;letter-spacing:-.5px}
+.fl-tile i{font-size:13px;display:inline;margin-left:3px;font-style:normal}
+.fl-tile[aria-pressed=true]{outline:4px solid #76472c;box-shadow:0 5px #76472c;transform:translateY(-3px)}
+.fl-sheet article small,.fl-foot small{font-size:19px}
+.fl-sheet aside{height:410px;width:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border-radius:32px;background:#ffebc5;border:3px dashed #db9f68}
+.fl-sheet aside h2{font-size:34px;color:#954350}
+.fl-sheet aside b{font-size:27px;color:#1e7166}
+.fl-sheet aside p{font-size:21px}
+.fl-sheet aside button{font-size:23px;min-width:197px;min-height:60px;margin-top:5px}
+.fl-foot{position:absolute;bottom:22px;left:0;right:0;gap:30px}
+.fl-foot p{font-size:24px}
+.fl-foot .go{font-size:27px}
+.fl-open{position:absolute;top:35px;left:141px;min-height:68px;font-size:25px;padding-inline:23px}
+.ch-card .fl-marker{position:absolute;right:6px;top:7px;font-size:14px;padding:2px 7px;border-radius:20px}
+[data-page=chants] footer .go,[data-page=chants] footer .white{font-size:26px;padding-inline:23px}
+[data-page=chants] footer .claw-go{background:linear-gradient(#ffe4ee,#ff9aa9);box-shadow:inset 0 -7px #e87381,0 5px #724233}

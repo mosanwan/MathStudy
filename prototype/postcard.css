@@ -1,0 +1,144 @@
+/* 取景器只有一个可复用的画布。右侧相册小票复用伙伴的矢量头像。 */
+[data-page=postcard] .narrate { top:29px; right:135px }
+[data-page=postcard]~#pal-toast { bottom:auto; top:120px; font-size:22px }
+#postcard {
+ position:absolute; inset:0; overflow:hidden; isolation:isolate; color:#763e3d;
+ background:radial-gradient(#ffffff67 2px,transparent 2.4px) 0 0 / 23px 23px,
+  linear-gradient(150deg,#b5eadd,#8fdcd9 46%,#91d8ce);
+}
+#postcard:before,#postcard:after {
+ content:""; position:absolute; z-index:-1; background:#fff1bd52;
+ transform:rotate(-14deg); width:1550px; height:240px; left:-120px; top:521px;
+}
+#postcard:after { top:497px; height:8px; background:#ffffd797 }
+#pc-title {
+ position:absolute; top:27px; left:145px; line-height:1.4; font-size:47px; letter-spacing:3px; color:#9d4252;
+ filter:drop-shadow(0 4px #2f917d4d); text-shadow:-4px 0 #fff8df,4px 0 #fff8df,0 4px #fff8df,0 -4px #fff8df,3px 3px #fff8df,3px -3px #fff8df,-3px 3px #fff8df,-3px -3px #fff8df;
+}
+#pc-title:after { content:"✦"; color:#ffb434; font-size:37px; margin-left:13px }
+#pc-mode { position:absolute; right:390px; top:31px }
+#pc-mode .white,#pc-bottom .white,#pc-controls .white {
+ font-size:23px; min-height:68px; padding:0 23px 4px; letter-spacing:0;
+}
+#pc-mode span {
+ display:block; color:#24625d; background:#ecfff1ca; border-radius:34px;
+ margin-top:9px; padding:10px 25px; font-size:22px;
+}
+.pc-frame,#pc-controls {
+ position:absolute; top:126px; border:5px solid #86433f; background:#fff9e9;
+ box-shadow:0 7px #77423a,0 16px #27756c49,inset 0 -6px #ffe4c0;
+}
+.pc-frame {
+ left:34px; width:780px; height:498px; padding:9px; border-radius:33px;
+}
+.pc-frame:after,#pc-controls:before {
+ content:""; position:absolute; width:118px; height:30px; z-index:1; pointer-events:none;
+ background:repeating-linear-gradient(58deg,#f97c78e8 0 12px,#ffa795e8 12px 23px);
+ top:-12px; left:52px; transform:rotate(-6deg); box-shadow:1px 3px #80394219;
+}
+#pc-view {
+ position:relative; overflow:hidden; width:752px; height:470px; border-radius:21px;
+ touch-action:none; background:#ffe3bc;
+}
+#pc-view:focus-visible { outline:5px solid #17736b }
+#pc-view canvas {
+ position:absolute; display:block; width:100%; height:100%; inset:0; pointer-events:none;
+}
+#postcard[data-view=live] #pc-view { cursor:grab }
+#postcard[data-view=live] #pc-view:active { cursor:grabbing }
+#postcard[data-view=live] .pc-corners {
+ --line:linear-gradient(#fffde6ed,#fffde6ed);
+ position:absolute; inset:22px; filter:drop-shadow(0 2px 1px #3e36445e); pointer-events:none;
+ background:var(--line) left top,var(--line) right top,var(--line) left bottom,var(--line) right bottom,
+  var(--line) left top,var(--line) right top,var(--line) left bottom,var(--line) right bottom;
+ background-repeat:no-repeat;
+ background-size:36px 5px,36px 5px,36px 5px,36px 5px,5px 36px,5px 36px,5px 36px,5px 36px;
+}
+#pc-controls {
+ left:835px; width:332px; height:582px; border-radius:35px; padding:17px 15px 19px;
+ background:radial-gradient(#e8c79c61 1px,transparent 1.6px) 0 0 / 16px 16px,#fff9ed;
+ display:flex; flex-direction:column; justify-content:space-between; gap:8px;
+}
+#pc-controls:before { top:-17px; left:104px; width:116px; transform:rotate(4deg) }
+#pc-controls h2 {
+ display:flex; align-items:center; font-size:24px; line-height:1.2; gap:8px; min-height:36px;
+ margin:0; padding-left:3px; white-space:nowrap;
+}
+#pc-controls h2 small {
+ margin-left:auto; font-size:19px; padding:5px 13px; background:#fbe1c1; color:#893c45; border-radius:25px;
+}
+.pc-grid,.pc-roster { display:grid; gap:7px; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.pc-roster { grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:9px }
+.pc-invite {
+ grid-column:span 3; border-radius:21px; border:2px dashed #e3bc91; color:#964849;
+ font-size:18px; display:grid; place-content:center; line-height:1.45;
+}
+.pc-chip {
+ background:#ffeecc; border:3px solid #eecd9c; border-radius:18px; line-height:1.25; color:#713e36;
+ box-shadow:0 3px #e4b98c; display:flex; align-items:center; justify-content:center; font-size:20px;
+}
+.pc-chip[aria-pressed=true] {
+ border-color:#22826c; background:#c5f5dc; color:#195e53; box-shadow:0 3px #237561;
+}
+.pc-friend { height:81px; flex-direction:column; font-size:17px; padding-bottom:2px }
+.pc-friend svg { width:58px; height:55px }
+.pc-friend b {
+ position:absolute; top:-8px; right:-5px; width:25px; height:25px; border-radius:50%;
+ font-size:16px; line-height:21px; border:2px solid #ffffdf; background:#1d816a; color:white;
+}
+.pc-who { font-size:18px; border-radius:23px; padding:5px 14px; min-height:39px; box-shadow:none }
+.pc-pose { min-height:49px }
+.pc-place { min-height:90px; flex-direction:column; gap:5px }
+.pc-place i,.pc-stamp i {
+ width:64px; height:40px; border-radius:35px 35px 11px 11px;
+ display:block; position:relative; border:2px solid #8949557a;
+}
+.pc-sakura i,.pc-thumbnail.pc-sakura {
+ background:radial-gradient(circle at 20% 31%,#ffb8cf 0 24%,transparent 26%),
+  radial-gradient(circle at 81% 18%,#fc819a 0 30%,transparent 31%),linear-gradient(#9adcd8 66%,#b9d976 67%);
+}
+.pc-moon i,.pc-thumbnail.pc-moon {
+ background:radial-gradient(circle at 73% 41%,#ffec8f 0 17%,transparent 18%),
+  radial-gradient(circle at 24% 26%,white 0 3%,transparent 4%),linear-gradient(#52437e 60%,#618be0 61%);
+}
+.pc-room i,.pc-thumbnail.pc-room {
+ background:linear-gradient(142deg,#ff8d69 28%,transparent 29%),linear-gradient(218deg,#ff8d69 28%,transparent 29%),
+  linear-gradient(90deg,#ffcda2 40%,#8a5146 41% 60%,#ffcda2 61%);
+}
+#pc-bottom {
+ position:absolute; top:643px; left:34px; width:780px; height:79px;
+ display:flex; align-items:center; justify-content:center; gap:22px;
+}
+#pc-bottom span {
+ color:#205e58; font-size:24px; border-radius:34px; background:#eaffeed1; padding:10px 24px;
+}
+#pc-bottom .go { font-size:29px; min-height:76px }
+#pc-bottom .pc-shutter {
+ margin-left:auto; background:linear-gradient(#ff9e82,#ee5266); border-color:#9a4042;
+ box-shadow:inset 0 5px #ffcfad,inset 0 -8px #ce3654,0 6px #873a41; text-shadow:0 2px #bd3643; color:#fffbe4;
+}
+#pc-bottom .pc-shutter svg { width:48px }
+#pc-bottom .round { font-size:44px; width:72px; height:72px }
+#pc-bottom .pc-remove,#pc-controls .pc-remove { color:#a62e4b; background:#ffe5dd; box-shadow:inset 0 -5px #ffbcb0,0 5px #833d47 }
+#pc-controls .pc-book { grid-template-rows:repeat(4,97px); gap:10px 7px }
+.pc-thumbnail { display:flex; gap:0; overflow:hidden; border-color:#ffdaa3 }
+.pc-thumbnail svg { width:69px; height:74px; flex:none }
+.pc-thumbnail svg:not(:only-of-type) { width:49px; height:58px; margin-inline:-3px }
+.pc-thumbnail small {
+ position:absolute; bottom:0; right:0; background:#fff9e5; color:#713e36;
+ min-width:26px; border-radius:15px 0 0 0; padding:1px 4px; font-size:16px;
+}
+.pc-thumbnail[aria-pressed=true] { outline:3px solid #339f84; outline-offset:0; border-color:#fffbda }
+.pc-book-tools { display:flex; gap:12px; justify-content:center }
+#pc-controls .pc-book-tools button { padding-inline:15px; min-height:60px; font-size:21px }
+#postcard:is([data-view=proof],[data-view=remove]) #pc-controls { justify-content:center; gap:22px; padding:17px 24px }
+.pc-stamp { display:flex; align-items:center; justify-content:center; gap:17px; font-size:27px; padding:21px; background:#ffe8c3; border-radius:22px }
+.pc-stamp i { transform:scale(1.28); margin-right:8px }
+.pc-row { display:flex; gap:11px; align-items:center; font-size:21px }
+.pc-row b { font-size:25px; color:#a03949 }
+.pc-row svg { width:76px; height:76px }
+.pc-message { font-size:21px; line-height:1.6; padding:13px 8px; border-top:3px dashed #fcc998 }
+@media(prefers-reduced-motion:no-preference) {
+ #postcard[data-view=proof] .pc-frame { animation:pc-shoot .33s ease-out }
+ @keyframes pc-shoot { 30%{ transform:scale(.974) rotate(-1deg) } }
+}

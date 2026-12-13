@@ -1,0 +1,104 @@
+.lake-air,.lake-air i,.lake-butterfly,.lake-flying-lamp{position:absolute;pointer-events:none}
+.lake-air{inset:0;overflow:hidden}
+.lake-circle{
+  margin:0;border:2px solid #fffdea;border-radius:50%;opacity:0;
+  animation:lake-ring 5.8s ease-out infinite
+}
+.lake-circle::after{content:"";position:absolute;inset:19%;border:2px solid #eaffff;border-radius:50%}
+@keyframes lake-ring{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.14)}
+  12%{opacity:.91}
+  55%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.24)}
+}
+
+/* 外层走弧线，内层轻轻起伏，翅膀沿身体两侧对折。 */
+.lake-butterfly{left:548px;top:219px;width:52px;height:36px;animation:lake-glide 15s ease-in-out infinite}
+[data-page="map"] .lake-butterfly{left:367px;top:203px}
+.lake-butterfly span{position:relative;display:block;height:100%;animation:lake-hover 1.35s ease-in-out infinite alternate}
+.lake-butterfly i{left:0;top:0;width:50%;height:100%}
+.lake-butterfly i+i{left:50%;transform:scaleX(-1)}
+.lake-butterfly svg{transform-origin:100% 55%;animation:lake-flap .18s ease-in-out infinite alternate}
+.lake-butterfly span::after{
+  content:"";position:absolute;left:24px;top:12px;width:4px;height:16px;border-radius:60%;background:#8c4740
+}
+@keyframes lake-glide{
+  0%,100%{transform:translate(-25px,10px) rotate(17deg)}
+  19%{transform:translate(37px,-52px) rotate(10deg)}
+  41%{transform:translate(67px,28px) rotate(28deg)}
+  64%{transform:translate(-14px,80px) rotate(-29deg)}
+  82%{transform:translate(-58px,33px) rotate(-16deg)}
+}
+@keyframes lake-hover{to{transform:translate(-4px,-13px) rotate(-6deg)}}
+@keyframes lake-flap{to{transform:perspective(90px) rotateY(66deg)}}
+
+.lake-firefly{
+  width:7px;height:7px;border-radius:50%;background:#ffffce;
+  box-shadow:0 0 6px 2px #fdef8b,0 0 17px 5px #f6d14a85;
+  animation:lake-firefly ease-in-out infinite
+}
+@keyframes lake-firefly{
+  0%,100%{opacity:.18;transform:translate(0,0) scale(.65)}
+  23%{opacity:.98;transform:translate(var(--flight),-42px) scale(1)}
+  53%{opacity:.12;transform:translate(11px,-91px) scale(.56)}
+  78%{opacity:.9;transform:translate(calc(-1 * var(--flight)),-31px) scale(.9)}
+}
+.lake-comet{
+  top:7px;left:437px;width:151px;height:3px;border-radius:50%;opacity:0;
+  background:linear-gradient(90deg,#fff9d2,#bad8ff9c 47%,transparent);
+  transform-origin:0 50%;animation:lake-comet 12s linear 1.6s infinite
+}
+[data-page="home"] .lake-comet{left:826px}
+.lake-comet::before{
+  content:"";position:absolute;top:-2px;left:0;width:7px;height:7px;
+  border-radius:50%;background:#fffbd1;box-shadow:0 0 12px 2px #ffeba2
+}
+@keyframes lake-comet{
+  0%{transform:translate(0,0) rotate(-26deg) scaleX(.25);opacity:0}
+  2%{opacity:1}
+  6%{transform:translate(-159px,78px) rotate(-26deg) scaleX(1);opacity:.92}
+  10%,100%{transform:translate(-266px,130px) rotate(-26deg) scaleX(.55);opacity:0}
+}
+
+/* 动画只作用于画面，不挪动荷叶按钮、数字标签或拖放目标。 */
+.lake-splash{isolation:isolate;--lake-impact:0s}
+.crossing .lake-splash{--lake-impact:.25s}
+.lake-splash .raft svg{animation:lake-bob .49s ease-out var(--lake-impact)}
+.lake-splash::before,.lake-splash::after{
+  content:"";position:absolute;pointer-events:none;left:50%;top:55%;z-index:-1;
+  width:96%;height:58%;border:4px solid #f8ffff;border-radius:50%;opacity:0;
+  animation:lake-splash .63s ease-out var(--lake-impact)
+}
+.lake-splash::after{animation-delay:calc(var(--lake-impact) + .11s);border-width:2px}
+@keyframes lake-bob{
+  0%,100%{transform:none}
+  25%{transform:translateY(11px) rotate(var(--lake-tilt)) scale(1.045,.93)}
+  56%{transform:translateY(-5px) rotate(calc(-.5 * var(--lake-tilt))) scale(.98,1.04)}
+  78%{transform:translateY(2px)}
+}
+@keyframes lake-splash{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}
+  24%{opacity:.96}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.23)}
+}
+
+/* 摇摆围绕灯钩，保留外层 g 的悬挂坐标与缩放。 */
+.night-scene>svg>g>use[href^="#nm-lamp-"],.lake-hung>use,.string-line.taken svg>g:last-child>use{
+  transform-box:fill-box;transform-origin:50% 14%
+}
+.night-scene>svg>g>use[href^="#nm-lamp-"]{animation:lake-lantern 3.5s ease-in-out infinite alternate}
+.night-scene>svg>g>use[href="#nm-lamp-1"]{animation-duration:2.7s;animation-delay:-2.1s}
+.string-line.taken svg>g:last-child>use{animation:lake-swing .72s ease-out}
+.lake-flying-lamp{z-index:2;filter:drop-shadow(0 0 7px #fff6ab)}
+.lake-hung>use{animation:lake-swing .8s ease-out}
+.lake-release>g>use{animation:lake-shift .31s ease-out;--lake-shift:-35.26px}
+.lake-receive>g:not(:last-child)>use{animation:lake-shift .3s ease-out .05s backwards;--lake-shift:35.26px}
+@keyframes lake-shift{from{transform:translateX(var(--lake-shift))}to{transform:translateX(0)}}
+@keyframes lake-lantern{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes lake-swing{
+  0%{transform:rotate(14deg)}
+  26%{transform:rotate(-11deg)}
+  56%{transform:rotate(6deg)}
+  79%{transform:rotate(-2deg)}
+  100%{transform:rotate(0)}
+}
+@media(prefers-reduced-motion:reduce){.lake-air,.lake-splash::before,.lake-splash::after{display:none}}

@@ -1,0 +1,12 @@
+[data-page=atlas]{overflow:hidden;background:linear-gradient(#9cecf2,#46c5cf 38%,#238cbe)}
+[data-page=atlas].atlas-night{background:linear-gradient(#1f2e62,#3564a9 68%,#497a96)}
+[data-page=atlas] .narrate{top:29px;right:135px}
+.atlas-sky{position:absolute;right:239px;top:34px;min-height:68px;font-size:23px}
+[data-page=atlas] h1{position:absolute;left:50%;top:14px;transform:translateX(-50%) rotate(-3deg);color:#8a4141;font-size:67px;letter-spacing:5px;filter:drop-shadow(0 6px #7b4940)}
+[data-page=atlas] h1::before{content:"小岛地图";position:absolute;inset:0;color:#fffadb;-webkit-text-stroke:11px #fffadb;z-index:-1}
+.atlas-node{position:absolute;display:flex;transform:translate(-50%,-50%);align-items:center;justify-content:center;border-radius:47px;border:4px solid #895146;background:#fff9e9;width:313px;height:79px;gap:13px;box-shadow:inset 0 -6px #ffd393,0 5px #6c4242,0 12px #20467e47;color:#824432}
+.atlas-node small{font-size:20px;border-radius:21px;background:#ffa8a459;padding:6px 11px;color:#9c394b}
+.atlas-node.gold small{background:#fff6d6}
+.atlas-node.gold{width:498px;height:90px;background:linear-gradient(#ffe988,#ffb943);box-shadow:inset 0 -7px #ff9945,0 5px #6c4242,0 12px #20467e47}
+.atlas-node svg{width:25px;height:25px}
+.atlas-me{position:absolute;top:303px;width:108px;height:111px;transform:translateX(-46%);animation:park-float 3s infinite ease-in-out;pointer-events:none}

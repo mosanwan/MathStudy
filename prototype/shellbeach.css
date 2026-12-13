@@ -1,0 +1,45 @@
+[data-page=beach]{overflow:hidden;touch-action:none;background:#ffdc94}
+[data-page=beach] canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+[data-page=beach] .narrate{top:29px;right:133px}
+[data-page=beach][data-beach-view=finish] :is(.beach-title,.beach-controls,.narrate,#beach-board),.beach-finish[hidden]{display:none}
+.beach-sign{position:absolute;top:25px;left:50%;transform:translateX(-50%) rotate(-3deg);text-align:center;pointer-events:none}
+.beach-sign h1{position:relative;font-size:72px;font-weight:1000;color:#9f4539;line-height:1.16;letter-spacing:6px;filter:drop-shadow(0 5px #8d4228) drop-shadow(0 4px #8845264a)}
+.beach-sign h1::before{content:"芦苇滩";position:absolute;inset:0;-webkit-text-stroke:12px #fff9df;color:#fff9df;z-index:-1}
+.beach-sign p{display:inline-block;margin-top:11px;font-size:23px;color:#ffffed;border-radius:32px;background:#1b796d;border:3px solid #fff9d1;box-shadow:0 4px #21574d;padding:4px 20px;letter-spacing:1px}
+.beach-steps{position:absolute;bottom:48px;left:52px;right:52px;display:flex;gap:25px}
+.beach-route{--ink:#8d4531;--accent:#ff996c;--base:#ffe6bd;flex:1;display:grid;grid-template-columns:85px 1fr;place-items:center start;text-align:left;padding:13px 18px 17px 25px;color:var(--ink);background:linear-gradient(#fffdeb 13%,var(--base));border:4px solid var(--ink);border-radius:52px 52px 28px 28px;box-shadow:inset 0 -8px var(--accent),inset 0 5px #fff,0 6px var(--ink),0 11px #68352c3d}
+.beach-route:nth-child(2){--ink:#196658;--accent:#6acebd;--base:#c8ffef}
+.beach-route:nth-child(3){--ink:#833d64;--accent:#f694b0;--base:#ffe6ee}
+.beach-route:disabled{opacity:1;--ink:#4a5d6a;--accent:#abc5d4;--base:#dfedf5}
+.beach-route em{grid-row:span 3;display:grid;place-items:center;width:64px;height:64px;border:3px solid var(--ink);border-radius:50%;background:var(--accent);font:900 38px/1 sans-serif;color:white;text-shadow:0 3px var(--ink);box-shadow:inset 0 5px #ffffff66,0 4px var(--ink)}
+.beach-route em svg{width:37px;height:37px}
+.beach-route b{font-size:30px}
+.beach-route small{font-size:22px;line-height:1.43}
+.beach-medal{display:inline-flex;color:#e4dee0;font-size:32px;line-height:1.12;gap:3px}
+.beach-medal i{font-style:normal;-webkit-text-stroke:1.6px #97847b}
+.beach-medal .on{color:#ffdc3e;-webkit-text-stroke-color:#ba681b;text-shadow:0 2px #e17c1b}
+.beach-title,.beach-label,.beach-finish{position:absolute;text-align:center;pointer-events:none;background:#fff9df;border:4px solid #8d4e2f;color:#6f412c;box-shadow:inset 0 -5px #f1bf74,0 5px #72412d,0 9px #69332132}
+.beach-title{left:50%;top:21px;transform:translateX(-50%);height:75px;min-width:369px;border-radius:45px;display:flex;align-items:center;justify-content:center;gap:18px;padding:0 19px 4px 24px;font-size:27px}
+.beach-title strong{border-radius:25px;background:#157569;color:white;padding:6px 15px;font-size:24px}
+#beach-hold{color:#a74933;font-size:23px;min-width:77px}
+#beach-hold svg{width:70px;height:56px;margin:auto}
+#beach-board{position:absolute;inset:0;pointer-events:none}
+.beach-label{transform:translateX(-50%);top:70px;border-width:3px;border-radius:24px;overflow:hidden}
+.beach-key{height:56px;padding:0 12px 4px 8px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:24px}
+.beach-key svg{width:50px;height:46px}
+.beach-key strong{min-width:33px;background:#965735;color:#fffdeb;border-radius:50%;font-size:22px;line-height:33px}
+[data-beach-view=chart] .beach-label{top:103px;width:180px}
+.beach-column{height:191px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-bottom:3px solid #ba7642;background:repeating-linear-gradient(to top,#fff8df 0 36px,#edd2a7 36px 38px)}
+.beach-column i{display:block;width:50px;height:38px}
+.beach-question{position:absolute;top:150px;left:50%;transform:translateX(-50%);background:#14665e;border:3px solid #fffbe1;color:#fffbe1;border-radius:32px;box-shadow:0 4px #135747;padding:10px 26px;font-size:29px}
+.beach-controls{position:absolute;inset:0;pointer-events:none}
+.beach-controls :is(#stick,#hop,#dash){pointer-events:auto}
+#beach-tip{position:absolute;bottom:29px;left:565px;transform:translateX(-50%);width:max-content;max-width:605px;text-align:center;border-radius:33px;border:3px solid #fffbe6ee;background:#154756df;color:#fffbe6;font-size:24px;padding:12px 22px}
+.beach-finish{pointer-events:auto;width:588px;left:306px;bottom:31px;border-radius:43px;padding:16px 20px 22px;animation:beach-lift .37s ease-out}
+.beach-finish h2{font-size:36px}
+.beach-finish .beach-medal{font-size:45px;gap:8px}
+.beach-finish p{font-size:24px;margin-top:8px}
+.beach-finish>div{display:flex;gap:22px;justify-content:center;margin-top:14px}
+.beach-finish :is(.white,.go){font-size:28px;min-height:70px;padding-inline:29px}
+@keyframes beach-lift{from{transform:translateY(21px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.beach-finish{animation:none}}
