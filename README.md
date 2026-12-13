@@ -6,7 +6,9 @@
   <a href="https://raw.githubusercontent.com/mosanwan/MathStudy/main/docs/gallery/MathStudy-0.11.mp4"><img src="docs/gallery/welcome.webp" width="768" alt="橘子在野餐毯上挥爪、追蝴蝶。点击观看带声音的游戏短片"></a>
 </p>
 
-**[▶ 观看 38 秒实机短片](https://raw.githubusercontent.com/mosanwan/MathStudy/main/docs/gallery/MathStudy-0.11.mp4)**　·　[下载安卓试玩版](https://github.com/mosanwan/MathStudy/releases/download/v0.11/MathStudy-0.11.apk)　·　[下载离线网页](https://github.com/mosanwan/MathStudy/releases/download/v0.11/MathStudy-0.11.html)　·　[玩法与教材对照](喵爪奇遇岛-游戏规划.md)
+**[▶ 38 秒游戏实录 · MP4](https://raw.githubusercontent.com/mosanwan/MathStudy/main/docs/gallery/MathStudy-0.11.mp4)**　·　[下载安卓试玩版](https://github.com/mosanwan/MathStudy/releases/download/v0.11/MathStudy-0.11.apk)　·　[下载离线网页](https://github.com/mosanwan/MathStudy/releases/download/v0.11/MathStudy-0.11.html)　·　[玩法与教材对照](喵爪奇遇岛-游戏规划.md)
+
+点击封面打开有声短片。如果浏览器开始下载，请在下载完成后打开 MP4 文件。
 
 **0.11 家庭试玩版**　安卓平板横屏 · 离线游玩 · 普通话语音 · 人教版二年级上下册
 
