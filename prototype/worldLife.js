@@ -73,7 +73,7 @@ function makeWorldLife(world,pos,sparks,mesh,sphere,cylinder,label){
    }
    if(first)label(-2.78,1.9,2.27,styles[greet]+'来啦！','greeter');
  }
- return (t,dt,pull)=>{
+ return (t,dt,pull,move)=>{
     raft.position.y=.19+.087*Math.cos(t*2.83);shell.rotation.y=.47*Math.sin(t*2.14);
     flight.position.y=.22+.146*Math.sin(2.36*t);
     basket.rotation.y=t*.5;
@@ -97,7 +97,9 @@ function makeWorldLife(world,pos,sparks,mesh,sphere,cylinder,label){
       spot.position.x=p.x;spot.position.z=p.z;
       const turn=(dist>.14?Math.atan2(to.x-p.x,to.z-p.z):.24*Math.sin(t))-root.rotation.y;
       root.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*13);
-      kitten.update(t+.3,Math.min(1,dist*2),p.y*.8,false,pull?.85:0,{action:dist>.14?'idle':'sit',age:t%7,lookX:0,lookY:.15});
+      const greeting=move?.duo&&move.age<1.8;
+      kitten.update(t+.3,Math.min(1,dist*2),p.y*.8,false,(pull||greeting) ? .85 : 0,
+        {action:greeting?'cheer':dist>.14?'idle':'sit',age:greeting?move.age*1.43:t%7,lookX:0,lookY:.15});
     }else if(kitten){
       const time=t%12,walk=!first&&time<6;
       const x=first?-2.78:-3.55+Math.cos(Math.min(time,6)*Math.PI/3)*.87;
@@ -128,5 +130,6 @@ function makeWorldLife(world,pos,sparks,mesh,sphere,cylinder,label){
         petEvent('gather',{id:kind});
       }
     });
+   return escort?kitten.root.position:null;
  };
 }

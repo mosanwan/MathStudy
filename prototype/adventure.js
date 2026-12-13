@@ -137,7 +137,7 @@ function makePetalTrail(T,kind){
  form.closePath();
  return new T.ShapeGeometry(form,6);
 }
-function openIsland(index){
+function openIsland(index,tryMove=false){
  const free=index===-1,bridge=index===2;
  if(typeof THREE==='undefined')return false;
  let world,release,frame,alive=true,mounted=false,credited;
@@ -344,7 +344,10 @@ function openIsland(index){
   function endScene(){
     if(!alive)return;
     alive=false;cancelAnimationFrame(frame);release?.();
-    if(free){roaming.x=pos.x;roaming.z=pos.z;roaming.ballX=ball.position.x;roaming.ballZ=ball.position.z}
+    if(free){
+      scene.classList.remove('mv-playing');
+      roaming.x=pos.x;roaming.z=pos.z;roaming.ballX=ball.position.x;roaming.ballZ=ball.position.z;
+    }
     clearStage(world,renderer);
     globalThis.finishIsland=null;islandEnter=null;
   }
@@ -358,11 +361,13 @@ function openIsland(index){
     '<div id="is-hint" role="status"></div>'+
     '<button id="hop" class="jump-action">跳跃</button><button id="dash" class="dash-action">冲刺</button>'+
     button('portal','','go portal','id="portal" hidden')+
-    (free?'<button id="call-team" hidden>喵喵</button><span id="way-left" class="way"></span><span id="way-right" class="way"></span>':''));
+    (free?'<button id="call-team" hidden>喵喵</button><span id="way-left" class="way"></span><span id="way-right" class="way"></span>':'')+
+    (free&&typeof moveHud==='function'?moveHud():''));
   globalThis.finishIsland=endScene;islandIndex=index;mounted=true;
   scene.prepend(renderer.domElement);
   labels.forEach(l=>$('poi-tags').append(l.el));
   const hint=$('is-hint'),enter=$('portal');
+  const moves=free&&typeof islandMoves==='function'?islandMoves({world,mesh,sphere,pos,project,sparks,night}):null;
   let close=-1,air=0,dashTime=0,cooldown=0,pace=0,joy=0,yaw=0,t=0,last=0,spot=-1,first=true,wonAt=0;
   let double=false,fromY=0;
   let mapCue=false;
@@ -370,15 +375,22 @@ function openIsland(index){
   const input={x:0,z:0};
   function setHint(msg){if(hint.textContent!==msg)hint.textContent=msg}
   refresh();
-  setHint(free?'拖摇杆跑动，去找星星吧':bridge?'踩 ＋ 或 − 铺桥，再踩橙色脚印':'靠近金珠叼起来，送到荷叶上');
+  setHint(free?(moves?'拖摇杆跑动，按「'+catMoves[progress.style].name+'」放绝招':'拖摇杆跑动，去找星星吧'):bridge?'踩 ＋ 或 − 铺桥，再踩橙色脚印':'靠近金珠叼起来，送到荷叶上');
   function hop(){
-    if(wonAt||air>0&&(!glide||double||air>.54))return;
-    double=air>0;fromY=double?pos.y:0;
+    const multi=moves?.active?.id==='snow'||moves?.active?.tag==='kite';
+    if(wonAt||air>0&&((!multi&&(!glide||double))||air>.54))return;
+    double=air>0;fromY=double?Math.min(1.62,pos.y):0;
     if(double)sparks(pos.x,pos.z);
-    if(glide)$('hop').textContent=double?'跳跃':'再跳';
+    if(glide||multi)$('hop').textContent=double&&!multi?'跳跃':'再跳';
     air=.61;sound.play('hop');
   }
-  function dash(){if(cooldown>0||wonAt)return;dashTime=.23;cooldown=quick?.52:1.05;$('dash').classList.add('tired');sound.play('rush')}
+  function dash(){
+    if(cooldown>0||wonAt)return;
+    const skill=moves?.active;
+    dashTime=skill?.tag==='train' ? .32 : .23;
+    cooldown=(skill?.id==='night'||skill?.tag==='wave') ? .34 : quick ? .52 : 1.05;
+    $('dash').classList.add('tired');sound.play('rush');
+  }
   release=bindIslandControls(input,hop,dash);
   if(free&&$('call-team')){
     const call=$('call-team');
@@ -397,7 +409,7 @@ function openIsland(index){
     };
   }
   islandEnter=()=>{
-    if(!free||close<0)return;
+    if(!free||close<0||moves?.active)return;
     const dest=routes[close][3];
     returnToIsland=true;
     if(['map','festival'].includes(dest)&&progress.grade!==2){
@@ -446,10 +458,23 @@ function openIsland(index){
     }
     return nearby;
   }
-  function freePlay(dt){
-    camera(clamp3(pos.x,-23.5,23.5),Math.max(-3.2,pos.z*.52-1.75));
+  // 绝招期间让出右侧的动作键区域，越过桥头后仍能自由移动镜头。
+  let framing=0,focus=0;
+  function freePlay(dt,land){
+    const casting=moves?.active;
+    if(casting)focus=casting.origin+.87;
+    const target=casting?1:0;
+    if(framing!==target){
+      framing+=clamp3(target-framing,-dt*2.3,dt*2.3);
+      if(reduce)framing=target;
+      cam.zoom=1-framing*.235;
+      cam.updateProjectionMatrix();
+    }
+    const cx=clamp3(pos.x,-23.5,23.5),cz=Math.max(-3.2,pos.z*.52-1.75);
+    camera(cx+clamp3(focus-cx,-5.7,5.7)*framing,cz+(-1.24-cz)*framing);
     magnet=Math.max(0,magnet-dt);
-    if(wildlife)wildlife(t,dt,magnet>0);
+    const escort=wildlife?.(t,dt,magnet>0||moves?.active?.tag==='train',moves?.active);
+    moves?.step(dt,land,dashTime>0,escort);
     const currentLove=progress.pals?.cats[progress.style].love;
     if(loveAtEntry!==currentLove){
       loveAtEntry=currentLove;quick=power('dash');glide=power('glide');
@@ -495,13 +520,19 @@ function openIsland(index){
      o.visible=true;const a=t*1.5+k*1.257;
      o.position.set(pos.x+Math.cos(a)*1.24,(dashTime>0?1.25:.36)+.21*Math.cos(a*2),pos.z+Math.sin(a)*1.24);o.rotation.z=t;
     });
-    const near=routes.findIndex(([x,z])=>Math.hypot(pos.x-x,pos.z-z)<1.83);
+    const near=moves?.active?-1:routes.findIndex(([x,z])=>Math.hypot(pos.x-x,pos.z-z)<1.83);
     if(close!==near){
       close=near;enter.hidden=near<0;hint.hidden=near>=0;
       if(near>=0){enter.textContent='进入'+routes[near][2]+'  ›';sound.play('tap')}
     }
     const nightTip=lanterns?lanterns(t,dt):'';
-    if(swim(dt))setHint('跳起来，碰一碰彩泡！');
+    const bubble=swim(dt);
+    if(moves?.active){
+      const run=moves.active;
+      setHint(run.duo?styles[progress.pals.helper]+'和我一起！'+run.duo[3]:
+        run.id==='silver'?'对准金色的圈，跳起来！':run.id==='night'?'移动摇杆瞄准，再按冲刺':run.id==='snow'?'空中还能再跳！':'跟着发光的圆圈跑');
+    }
+    else if(bubble)setHint('跳起来，碰一碰彩泡！');
     else if(nightTip)setHint(nightTip);
     else if(t>6)setHint(pos.x< -14?'沿着发光的圆圈找荷花湾':pos.x>14?'走到钓鱼招牌旁，进入副本':Math.abs(pos.x)>7?'沿木桥跑向下一个小岛':'到发光圈里探险，撞一撞毛线球');
     const left=pos.x<-15?'':pos.x>8?'◀ 回家':'◀ 荷花湾';
@@ -572,7 +603,8 @@ function openIsland(index){
     const moving=mag>.11||dashTime>0;
     if(mag>.11)yaw=Math.atan2(dx,dz);
     if(!wonAt&&!bridgeState){
-      const stride=dt*(dashTime>0?13:6.6*Math.min(1,mag));
+      const speed=moves?.active?.tag==='kite'?11.6:moves?.active?.id==='ginger'?10.3:6.6;
+      const stride=dt*(dashTime>0?13:speed*Math.min(1,mag));
       if(moving)travel3(pos,Math.sin(yaw)*stride,Math.cos(yaw)*stride,free);
     }else yaw=0;
     pace+=((moving&&!wonAt&&!bridgeState?1:0)-pace)*Math.min(1,dt*15);
@@ -580,10 +612,10 @@ function openIsland(index){
     cat.root.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*18);
     const leap=4*(air/.61)*(1-air/.61);
     pos.y=leap*1.35+fromY*air/.61;
-    if(landing&&glide)$('hop').textContent='跳跃';
+    if(landing)$('hop').textContent='跳跃';
     traces(t,dt,landing);
     shade.position.set(pos.x,.033,pos.z);
-    if(free)freePlay(dt);else if(bridge)cooperate(dt);else deliver();
+    if(free)freePlay(dt,landing);else if(bridge)cooperate(dt);else deliver();
     standing=moving||delivery.carry||air>0||bridgeState||joy>0?0:standing+dt;
     if(!standing&&special!=='surprised')special='';
     if(standing>4&&!special){
@@ -592,7 +624,8 @@ function openIsland(index){
     }
     if(special&&t-specialAt>(typeof lengths3==='undefined'?3:Math.min(5.5,lengths3[special]||3))){standing=0;special=''}
     if(standing>2&&free)yaw=0;
-    cat.update(t,pace,leap,delivery.carry,Math.min(1,joy*2),{action:special||'idle',age:t-specialAt,
+    const cue=moves?.pose;
+    cat.update(t,pace,leap,delivery.carry,Math.min(1,joy*2),{action:cue?.action||special||'idle',age:cue?.age??t-specialAt,
       lookX:free?clamp3((ball.position.x-pos.x)*.33,-1,1):Math.sin(t*1.65)*.53,lookY:.18});
     if(wonAt&&credited===undefined)credited=globalThis.creditLotus?.(index);
     if(wonAt&&t>=wonAt){round={i:index};win(credited);return}
@@ -601,7 +634,7 @@ function openIsland(index){
      const highlight=free?close===k:bridge?k===2&&pilot:delivery.carry?k<3:k===3&&stock(delivery)>0;
      const pulse=highlight&&!reduce?1.04+.043*Math.sin(t*5):1;
      o.scale.setScalar(pulse);
-     o.visible=free||bridge||highlight;
+     o.visible=free?!moves?.active:bridge||highlight;
     });
     labels.forEach(({x,y,z,el})=>{
       const [a,b]=project(x,y,z),off=free&&(a<80||a>1120||b<113||targets[close]===el);
@@ -615,6 +648,10 @@ function openIsland(index){
   if(night){sound.scene('night');guide('moonlit',!roaming.sawLights);roaming.sawLights=true}
   else guide(free?'world':'carry'+index,!free||!roaming.visited);
   if(free)roaming.visited=true;
+  if(tryMove&&moves){
+    moves.start();
+    if(!moves.active)note('等绝招键亮起来就能再玩啦！');
+  }
   return true;
  }catch(e){
   console.warn('3D scene unavailable',e.message);

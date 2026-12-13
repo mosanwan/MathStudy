@@ -6,11 +6,11 @@
   <a href="https://raw.githubusercontent.com/mosanwan/MathStudy/main/docs/gallery/MathStudy-0.11.mp4"><img src="docs/gallery/welcome.webp" width="768" alt="橘子在野餐毯上挥爪、追蝴蝶。点击观看带声音的游戏短片"></a>
 </p>
 
-**[▶ 38 秒游戏实录 · MP4](https://raw.githubusercontent.com/mosanwan/MathStudy/main/docs/gallery/MathStudy-0.11.mp4)**　·　[下载安卓试玩版](https://github.com/mosanwan/MathStudy/releases/download/v0.12/MathStudy-0.12.apk)　·　[下载离线网页](https://github.com/mosanwan/MathStudy/releases/download/v0.12/MathStudy-0.12.html)　·　[玩法与教材对照](喵爪奇遇岛-游戏规划.md)
+**[▶ 38 秒游戏实录 · MP4](https://raw.githubusercontent.com/mosanwan/MathStudy/main/docs/gallery/MathStudy-0.11.mp4)**　·　[下载安卓试玩版](https://github.com/mosanwan/MathStudy/releases/download/v0.13/MathStudy-0.13.apk)　·　[下载离线网页](https://github.com/mosanwan/MathStudy/releases/download/v0.13/MathStudy-0.13.html)　·　[玩法与教材对照](喵爪奇遇岛-游戏规划.md)
 
 点击封面打开有声短片。如果浏览器开始下载，请在下载完成后打开 MP4 文件。
 
-**0.12 家庭试玩版**　安卓平板横屏 · 离线游玩 · 普通话语音 · 人教版二年级上下册
+**0.13 家庭试玩版**　安卓平板横屏 · 离线游玩 · 普通话语音 · 人教版二年级上下册
 
 ## 你想带哪只小猫出发？
 
@@ -18,8 +18,19 @@
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | ![橘白猫](docs/gallery/cat-ginger.png) | ![奶牛猫](docs/gallery/cat-milk.png) | ![银虎斑](docs/gallery/cat-silver.png) | ![异瞳白猫](docs/gallery/cat-snow.png) | ![暹罗猫](docs/gallery/cat-mocha.png) | ![三花猫](docs/gallery/cat-peach.png) | ![星斑黑猫](docs/gallery/cat-night.png) |
 | 小旋风 | 小浮漂 | 寻宝鼻 | 云上跳 | 泡泡精灵 | 甜点师 | 星光飞跃 |
+| 疾风圈 | 追鱼灯 | 寻宝铃 | 云朵梯 | 泡泡浪 | 莓果雨 | 流星步 |
 
 第一位伙伴是爱追毛线球的橘子。轻轻摸摸它，再去「伙伴」里看看，奶糖已经来做客了。七只猫各有喜欢的点心和拿手本领。跟雪团一起跳上云朵，或者带蜜桃下厨，一份食材也有机会变出两份点心。
+
+### 和小猫一起放绝招
+
+点 **出发探险**，按「冲刺」上方的发光键。橘子能加速穿金环，芝麻要跳上宝箱，摩卡一落地就掀起水花。每只小猫刚加入就能用表里第二行的主动绝招，亲密度到 4 再学会第一行的本领。
+
+| 伙伴 → 选小猫 → 绝招 | 星墨和雪团的「月光引力」 |
+|:---:|:---:|
+| ![给星墨的流星步升级，查看两位搭档](docs/moves-13.png) | ![雪团和星墨一起吸引紫星，控制星墨冲刺穿过去](docs/moon-13.png) |
+
+每只猫每天首次完成绝招挑战得 1 份星砂。钓鱼通关也能拿 [2、3 或 5 份星砂](docs/sand-13.png)，满心再加 1 份。亲密度达到 4、10 时，可以分别花 3、6 份星砂升级。选一只亲密度达到 19 的指定搭档出发，放绝招时会自动使出 [双猫合招](喵爪奇遇岛-游戏规划.md#小岛绝招和双猫合招)。
 
 | 滑叶水道 | 夜游三岛 |
 |:---:|:---:|
@@ -52,7 +63,7 @@
 
 </details>
 
-短片和玩法图取自 0.11 版的独立试玩存档，存档管理和家长设置图来自 0.12 版。部分画面展示了全部伙伴、家具和夜景解锁后的样子。短片使用游戏配乐《猫爪划水》、语音和动作音效重新混音。[下载 MP4](https://github.com/mosanwan/MathStudy/releases/download/v0.11/MathStudy-0.11.mp4)
+短片及画廊取自 0.11 版的独立试玩存档，存档管理和家长设置图来自 0.12 版，绝招和星砂配图来自 0.13 版。部分画面展示了全部伙伴、家具和夜景解锁后的样子。短片使用游戏配乐《猫爪划水》、语音和动作音效重新混音。[下载 MP4](https://github.com/mosanwan/MathStudy/releases/download/v0.11/MathStudy-0.11.mp4)
 
 ## 第一次上岛
 
@@ -128,6 +139,7 @@ Copy-Item -LiteralPath .\android\build\dongting-preview.apk -Destination .\喵�
 
 - `prototype/welcome.js`、`welcome.css` 与 `picnicIcons.js` 负责首页导航和图标，`picnic.js` 绘制湖畔，`picnicCat.js` 控制小猫和蝴蝶的互动。
 - `prototype/art.js`、`cat.js`、`lake.js` 和 `garden.js` 绘制平面小猫、地图和小屋。
+- `prototype/powers.js` 管理绝招判定、升级和奖励，`moveArt.js` 绘制手账图标，`movePlay.js` 在三岛场景内生成目标、特效和倒计时。
 - `prototype/slots.js` 管理存档迁移、切换和本机备份。`saveDesk.js` 负责家长操作，`saveFile.js` 校验导入导出的单岛文件。安卓端使用系统文件选择器。
 - `prototype/shell.js` 管理设置和音频生命周期。`game.js` 负责荷花湾故事，`night.js` 绘制湖畔灯会，`festival.js` 负责星灯夜市的三道机关与首通奖励。`sound.js` 合成音乐和音效。
 - `prototype/parent.js` 管理家长验证和每日次数。`pinStore.js` 在本机单独保存随机盐、PBKDF2 结果和输错冷却状态。退出家长页、切后台或两分钟未操作时重新上锁。连续输错五次需等 30 秒。无默认口令和在线找回功能。
@@ -148,7 +160,7 @@ Copy-Item -LiteralPath .\android\build\dongting-preview.apk -Destination .\喵�
 
 ### 语音资源
 
-游戏包含 281 条普通话音频，配乐由本机 Web Audio 演奏原创旋律。构建仅从 [台词清单](voice/lines.json) 中取音频名，再内联 `voice/clips` 下的 MP3，无须密钥或网络。运行时用 Web Audio 独立控制配乐、音效、语音，开口时降低配乐音量。右侧「重听」会再讲一遍当前玩法，切页、静音或进入后台会停下讲解。
+游戏包含 291 条普通话音频，配乐由本机 Web Audio 演奏原创旋律。构建仅从 [台词清单](voice/lines.json) 中取音频名，再内联 `voice/clips` 下的 MP3，无须密钥或网络。运行时用 Web Audio 独立控制配乐、音效、语音，开口时降低配乐音量。右侧「重听」会再讲一遍当前玩法，切页、静音或进入后台会停下讲解。
 
 如需改词，在电脑上使用 PowerShell 7 与 FFmpeg。根目录本地 `.env` 里的 `FISH_AUDIO_API_KEY` 只由 [语音生成脚本](voice/generate.ps1) 读取。它使用 [Fish Audio 语音合成接口](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech)，发送选定台词到 `https://api.fish.audio/v1/tts`，使用 s2-pro 模型和中文音色「桃桃」。生成操作会使用账户额度。指定要重做的名称，例如只改开场和小屋时使用下列命令。
 

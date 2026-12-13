@@ -101,7 +101,7 @@ function setup() {
   const ctx = createContext({
     progress, reduce: true, mode: 'home', round: null, names: ['暖暖窝','莲子湾','月亮渡'],
     window: events, document: doc, AbortController, addEventListener: events.addEventListener.bind(events),
-    scene: Object.assign(new EventTarget(), {prepend: noop}), $: doc.getElementById,
+    scene: Object.assign(new EventTarget(), {prepend: noop, classList:node().classList}), $: doc.getElementById,
     performance: {now: () => now}, requestAnimationFrame(fn) { pending = fn; return 1; },
     cancelAnimationFrame() { pending = null; },
     makeTrails3D: noop, makePond3D: noop,

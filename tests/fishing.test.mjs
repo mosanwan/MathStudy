@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createContext, Script } from 'node:vm';
 
 // 使用真实绘图工具，确保生成鱼群和气泡时的字符串拼接也能运行。
-const scripts = ['art', 'fishing'].map(name => {
+const scripts = ['art', 'pals', 'powers', 'fishing'].map(name => {
   const file = new URL('../prototype/' + name + '.js', import.meta.url);
   return new Script("'use strict';\n" + readFileSync(file, 'utf8'), { filename: name + '.js' });
 });
@@ -162,8 +162,21 @@ for (const [tier, size, pay] of [[0, 3, 1], [1, 4, 2], [2, 5, 3]]) {
     assert.equal(p.spent, 1);
     assert.equal(p.trips[2], pay);
     assert.equal(game.saved.trips[2], pay);
+    assert.equal(game.saved.moves.sand,[3,4,6][tier]);
+    assert.match(game.html,/星砂 \+/);
   });
 }
+
+test('失误后钓鱼通关只有基础星砂，失败和重进结算都不额外奖励',()=>{
+ const {game,p,act,answer}=setup();
+ act('cast'); answer(0);answer();answer();answer();
+ assert.equal(game.saved.moves.sand,2);
+ act('dock');act('cast');
+ answer(0);answer(2);answer();answer(0);
+ assert.equal(game.mode,'result');
+ assert.equal(game.saved.moves.sand,2);
+ assert.equal(p.spent,2);
+});
 
 test('同一天各年级共享次数，达到上限后不能再开局', () => {
   const { p, game, act, answer } = setup(2);

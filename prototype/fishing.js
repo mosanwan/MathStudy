@@ -46,7 +46,7 @@ function dock(){
    button('fish-tap','点按钓鱼','fish-way','aria-pressed="'+!useAngler()+'"')+'</div>';
  const levels=tiers.map((t,i)=>button('tier-'+i,`
    ${fishIcon(i)}<b>${t.name}</b><span>${t.type} · ${t.size} 题</span>
-   <em>${icon('paw')} × ${t.pay}</em>`,'tier '+(selection===i?'picked':''),r&&selection!==i?'disabled':'aria-pressed="'+(selection===i)+'"')).join('');
+   <em>${icon('paw')} × ${t.pay}${typeof powerBook==='undefined'?'':'　星砂 × '+powerBook.earnings(i)}</em>`,'tier '+(selection===i?'picked':''),r&&selection!==i?'disabled':'aria-pressed="'+(selection===i)+'"')).join('');
  const bottom=r?'已答对 '+r.index+' 题 · 剩 '+r.lives+' 颗心 · 已计次数':p.limit===0?'钓鱼先休息，去游乐场和小猫玩一会儿吧！':'每次有 3 颗心，答错扣 1 颗。首次作答计 1 次。';
  const play=button('cast',r?'继续钓鱼':leftToday()?'开始钓鱼':p.limit===0?'已暂停':'今日已完成','go',!r&&!leftToday()?'disabled':'');
  swap('dock',goHome()+`<h1 class="board-title">小猫钓鱼</h1>
@@ -165,17 +165,18 @@ function answerFish(n){
     if(right)p.trips[r.grade]+=tiers[r.difficulty].pay;
     online.publish('run:finish',{completed:right});
  }
+ const sand=end&&right&&typeof powerBook!=='undefined'?powerBook.award(p,powerBook.earnings(r.difficulty,r.lives===3)):0;
  if(recovered)globalThis.petEvent?.('recover');
  if(end&&right)globalThis.petEvent?.('catch',{difficulty:r.difficulty,grade:r.grade,perfect:r.lives===3});
  save();
  const delay=right?(r.combo===2?2450:1350):end?2650:2200;
- const next=()=>end?result(r,right):fishGame();
+ const next=()=>end?result(r,right,sand):fishGame();
  if(anglerStage)anglerStage.feedback(n,right,delay,next);
  else turnTimer=setTimeout(next,delay);
 }
-function result(r,completed){
+function result(r,completed,sand=0){
  const tier=tiers[r.difficulty];
- const line=completed?'带回 '+tier.pay+' 枚爪印 · 小猫 Lv.'+petLevel():'爱心用完了，这趟没有爪印';
+ const line=completed?'带回 '+tier.pay+' 枚爪印'+(sand?' · 星砂 +'+sand:'')+' · 小猫 Lv.'+petLevel():'爱心用完了，这趟没有爪印';
  const details='<div class="equation">'+line+'<p>答对 '+r.index+' 题　今天还剩 '+leftToday()+' 次</p></div>';
  const actions=button('home','回首页')+button(completed?'garden':'review',completed?'去布置小屋':'错题重练','go');
  swap('result',celebrate(completed?'满载而归！':'本局结束啦',companion(!completed),details,actions));

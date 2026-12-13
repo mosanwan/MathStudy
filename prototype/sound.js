@@ -342,6 +342,15 @@ const sound = (() => {
         break;
       case 'hop':tone(370,0,.19,.105,820);break;
       case 'rush':tone(170,0,.15,.13,350);break;
+      case 'move':{
+        const tunes=[[392,494,587,784],[740,494,740,988],[466,587,880,1175],[523,784,1047,1568],
+          [330,660,494,988],[659,784,659,1047],[392,587,880,1319]];
+        const seq=tunes[n]||tunes[0];
+        seq.forEach((f,i)=>tone(n===4?f*.48:f,i*.098,.36,.14,f));
+        tone(seq[0]*.5,0,.46,.09,seq[3]*.5);
+        break;
+      }
+      case 'tandem':[523,659,784,1047].forEach((f,i)=>tone(f,.34+i*.068,.54,.095));break;
       case 'back': tone(360, 0, 0.18, 0.16, 205); break;
       case 'hint':
         mallet(1, 0, 0.55, 0.13);

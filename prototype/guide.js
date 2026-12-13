@@ -12,6 +12,7 @@ function guide(id,auto=true){
  if(auto)sound.say(id);
 }
 function talk(id,force=false){
+ if(!force&&taskClip.startsWith('move')&&mode==='island'&&!id.startsWith('move'))return;
  const t=performance.now();
  if(!force&&lastLine===id&&t-lastTime<3500)return;
  lastLine=id;lastTime=t;sound.say(id);

@@ -8,7 +8,7 @@ const read=(ctx,code)=>new Script(code).runInContext(ctx);
 const engine=createContext({});
 script('vendor/three.min').runInContext(engine);
 const init=['art','cat','garden','lake','questions','slots','shell','fishing','family','night','festival','cat3d',
- 'trails','adventure','pals','album','park','atlas','book','claw','picnicIcons','picnic','picnicCat','welcome'].map(script);
+ 'trails','adventure','pals','powers','moveArt','movePlay','album','park','atlas','book','claw','picnicIcons','picnic','picnicCat','welcome'].map(script);
 const game=script('game');
 const noop=()=>{};
 const day='2027-3-15';
@@ -22,7 +22,8 @@ function boot({gl='none',saved={},reduce=false,stored}={}){
  function element(){
    const classes=new Set();
    return Object.assign(new EventTarget(),{
-     style:{},dataset:{},firstElementChild:{style:{}},setPointerCapture:noop,remove:noop,
+     style:{setProperty:noop},dataset:{},firstElementChild:{style:{}},setPointerCapture:noop,remove:noop,
+     querySelector(sel){return node([...nodes].find(([,el])=>el===this)?.[0]+' '+sel)},
      append:noop,prepend(el){this.first=el},replaceChildren:noop,animate:()=>({}),
      classList:{add:k=>classes.add(k),remove:k=>classes.delete(k),contains:k=>classes.has(k),
        toggle(k,b){if(b)classes.add(k);else classes.delete(k)}},
@@ -282,6 +283,58 @@ test('出发进入真实三岛，菜单和系统返回都回到新主页，每�
  }
  h.ctx.finishIsland();assert.equal(h.frames.size,0);
 });
+test('七种绝招在三岛实际构建模型，连按和后台不重复触发，离场释放镜头与动画',()=>{
+ const h=boot({gl:'ok'}),p=h.p;
+ for(const id of read(h.ctx,'palIds')){
+   p.style=id;h.act('roam');
+   assert.equal(h.page(),'island',h.warn.join(' '));
+   const key=h.node('move-btn'),count=h.effects.filter(n=>n==='move').length;
+   key.onpointerdown({preventDefault:noop});key.onclick({detail:0});
+   assert.equal(h.effects.filter(n=>n==='move').length,count+1);
+   assert.ok(key.disabled);
+   h.advance(12);
+   assert.equal(h.gpu.camera.zoom,.765);
+   assert.ok(h.node('scene').classList.contains('mv-playing'));
+   const time=h.node('move-btn b').textContent;
+   h.doc.hidden=true;h.advance(40);h.doc.hidden=false;
+   assert.equal(h.node('move-btn b').textContent,time);
+   assert.equal(h.frames.size,1);
+   h.back();checkHome(h,false);
+   assert.ok(!h.node('scene').classList.contains('mv-playing'));
+ }
+ h.ctx.finishIsland();assert.equal(h.frames.size,0);
+});
+test('实景跳上宝箱后结算一次，冷却跨手账保留，再次施放没有重复星砂',()=>{
+ const h=boot({gl:'ok',reduce:true,saved:{limit:0,style:'silver'}});
+ const {ctx,node,p}=h;
+ const start=()=>{
+   h.act('roam');
+   node('move-btn').onclick({detail:0});
+ };
+ const run=()=>{
+   const player=h.cats.at(-1).model.root;
+   player.position.set(3.05,0,-1.1);
+   h.advance(3);
+   assert.equal(node('mv-panel').hidden,false);
+   node('hop').onclick({detail:0});h.advance(14);
+   assert.equal(node('mv-panel').hidden,true);
+   assert.match(node('mv-done').textContent,/成功/);
+   assert.equal(node('move-btn').disabled,true);
+   assert.equal(h.saved().moves.sand,1);assert.equal(p.spent,0);
+ };
+ read(ctx,'Math.random=()=>.5');
+ start();run();
+ h.act('style');
+ assert.equal(h.page(),'album');
+ ctx.act('cast-move');ctx.act('cast-try');
+ assert.equal(h.page(),'island');
+ assert.equal(node('move-btn').disabled,true);
+ assert.ok(!node('scene').classList.contains('mv-playing'));
+ h.advance(181);assert.equal(node('move-btn').disabled,false);
+ h.back();read(ctx,'roaming.x=0;roaming.z=1.4');
+ start();run();ctx.finishIsland();
+});
+
 test('首页首帧渲染报错、后续帧异常或上下文丢失，均只回退一次并释放旧页面',()=>{
  const first=boot({gl:'render-error'});
  checkHome(first,true);assert.equal(first.gpu.clears,1);assert.equal(first.frames.size,0);

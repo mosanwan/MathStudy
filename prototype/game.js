@@ -292,6 +292,7 @@ if(typeof courseBook!=='undefined')courseBook.init(progress);
 if(typeof carnival!=='undefined')carnival.init(progress);
 if(typeof factLog!=='undefined')factLog.init(progress);
 if(typeof clawGame!=='undefined')clawGame.init(progress);
+if(typeof powerBook!=='undefined')powerBook.init(progress);
 if(globalThis.setupPals){setupPals(progress,existingSave);save()}
 resetDay();
 home();

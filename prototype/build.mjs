@@ -8,7 +8,7 @@ const voiceBank=Object.fromEntries(Object.keys(lines).map(id=>{
   return [id,clip.toString('base64')];
 }));
 const engine=read('vendor/three.min.js');
-const scripts=['art','cat','garden','lake','sound','questions','online','slots','shell','pinStore','parent','saveFile','saveDesk','fishing','family','night','festival','guide','motion','cat3d','pond3d','trails','adventure','room','toys','house','bowl','pals','album','worldLife','kitchen','angler','clouds','river','nightwalk','park','pursuit','bowlingRules','bowlingArt','bowling','atlas','postcard','firefly','shellbeach','ferry','book','trailschool','coursewalk','ruler','clockbay','stock','chants','puzzle','comic','facts','claw','carnival','fair','survey','harbor','picnicIcons','picnic','picnicCat','welcome','game'].map(name=>read(name+'.js')).join('\n');
+const scripts=['art','cat','garden','lake','sound','questions','online','slots','shell','pinStore','parent','saveFile','saveDesk','fishing','family','night','festival','guide','motion','cat3d','pond3d','trails','adventure','room','toys','house','bowl','pals','powers','moveArt','movePlay','album','worldLife','kitchen','angler','clouds','river','nightwalk','park','pursuit','bowlingRules','bowlingArt','bowling','atlas','postcard','firefly','shellbeach','ferry','book','trailschool','coursewalk','ruler','clockbay','stock','chants','puzzle','comic','facts','claw','carnival','fair','survey','harbor','picnicIcons','picnic','picnicCat','welcome','game'].map(name=>read(name+'.js')).join('\n');
 new Function(scripts);
 writeFileSync(new URL('../喵爪奇遇岛.html', import.meta.url), `<!doctype html>
 <html lang="zh-CN">
@@ -24,7 +24,7 @@ ${read('motion.css')}
 ${read('guide.css')}
 ${read('adventure.css')}
 ${read('house.css')}
-${read('album.css')}
+${read('album.css')}\n${read('powers.css')}
 ${read('kitchen.css')}
 ${read('angler.css')}
 ${read('clouds.css')}

@@ -94,6 +94,7 @@ const saveFileCodec=(()=>{
   const toys=['yarn','flowers','tent','mill','fishlamp','cushion','parcel','piano','spring','moth','tower','whale'];
   const cats=['ginger','milk','silver','snow','mocha','peach','night'];
   const cat=oneOf(...cats),hat=oneOf('','bow','flower','gold'),wear=oneOf('none','scarf','tie','bag','cape');
+  const moves=shape({sand:int(999),levels:dict(cat,int(3,2)),day:date,cleared:dict(cat,n=>n===true)});
   const owned=unique(oneOf(...toys),12),known=unique(cat,7);
   const pose=a=>seq(Number.isFinite,3)(a)&&Math.abs(a[0])<=6.8&&Math.abs(a[1])<=3.72&&int(7,-7)(a[2]);
   const units={sort:4,mul:4,div:3,tour:3,length:3,body:3,table:4,autumn:3,time:3,remain:5,times:3,numbers:3,sums:4,comic:3,spring:3};
@@ -143,7 +144,7 @@ const saveFileCodec=(()=>{
     music:int(100),effects:int(100),voice:int(100),mute:bool,classic:bool,tapFish:bool,lit:bool,
     grade,topic:seq(topic,7),trips:seq(count,7),day:date,limit:int(10),spent:int(10),difficulty,
     run,review:seq(q=>question(q,true),0,5),stats,owned,placed:owned,houseLayout:dict(oneOf(...toys),pose),
-    pals,photos:seq(photo,0,12),book,ruler:shape({cm:seq(int(999),4)}),carnival,claw,facts,clouds,river,beach,ferry,bells,bowling});
+    pals,moves,photos:seq(photo,0,12),book,ruler:shape({cm:seq(int(999),4)}),carnival,claw,facts,clouds,river,beach,ferry,bells,bowling});
   function validate(data){
     inspect(data);check(fields(data));
     if(data.placed)check(data.placed.every(v=>data.owned?.includes(v)));

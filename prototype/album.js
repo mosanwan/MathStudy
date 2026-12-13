@@ -83,7 +83,11 @@ function openAlbum(wardrobe=false,focus=progress.style){
  function card(){
    const p=catKinds[id],state=inviteGoal(progress,id),cur=progress.style===id,cat=a.cats[id],lv=bondLevel(cat.love);
    const marks=totalBond(a);
-   const head='<div class="cast-name"><b>'+styles[id]+'</b><span>'+p.kind+' · '+p.temper+'</span></div>';
+   const moves=state.known&&typeof powerBook!=='undefined';
+   const rank=moves&&powerBook.rank(progress,id);
+   const canRaise=rank&&rank.cost&&cat.love>=rank.love&&progress.moves.sand>=rank.cost;
+   const head='<div class="cast-name"><b>'+styles[id]+'</b><span>'+p.kind+' · '+p.temper+'</span>'+
+    (moves&&tab!=='dress'?button('cast-move',moveIcon(id)+(canRaise?'绝招 ↑':'绝招'),'mv-tab'):'')+'</div>';
    const bar='<div class="cast-love">'+many(5,i=>'<i class="'+(i<lv?'full':'')+'">♥</i>')+'<b>'+bondTitles[lv-1]+'</b>'+
     '<span class="meter"><em style="width:'+(lv===5?100:100*(cat.love-bondStages[lv-1])/(bondStages[lv]-bondStages[lv-1]))+'%"></em></span>'+
     '<small>'+(lv===5?'满心':cat.love+' / '+bondStages[lv])+'</small></div>';
@@ -128,10 +132,12 @@ function openAlbum(wardrobe=false,focus=progress.style){
      content='<div class="cast-text"><h3>'+icon('paw')+p.skill+'</h3><p>'+p.effect+'</p></div><h3>'+(state.ready?'新朋友在等你':'怎么遇见它？')+'</h3><div>'+rows+
        '</div><div class="cast-actions">'+(state.ready?button('cast-invite','迎接'+styles[id],'go'):button('seek-'+focus[3],'去找线索'+icon('arrow'),'go'))+'</div>';
    }
-   $('cast-card').innerHTML=head+content;
+   $('cast-card').innerHTML=tab==='move'&&moves?moveCard(progress,id):head+content;
    $('cast-camera').hidden=!state.known||typeof openPostcard!=='function';
    $('cast-speech').textContent=tab==='grow'?(a.helper===id?'带别的小猫出发，我会跟在后面！':'一起玩、摸摸头、吃点心，都会长心心！'):state.ready&&!state.known?'一起去冒险好吗？':p.tag;
    $('cast-counter').textContent='伙伴  '+a.known.length+' / '+palIds.length;
+   if(tab==='move')$('cast-speech').textContent=progress.moves.day===localDay()&&progress.moves.cleared[id]?
+     '今天拿过星砂啦，再玩还能收食材！':'每天首次过关、钓鱼成功都送星砂！';
  }
  function refresh(){
    preview=undefined;previewHat=undefined;
@@ -143,7 +149,7 @@ function openAlbum(wardrobe=false,focus=progress.style){
  }
  function action(name){
     if(name==='escape'||name==='cast-exit'){
-      if(tab==='dress'||tab==='grow'){tab='friend';refresh();guide('album',false)}else returnAlbum();
+      if(tab==='dress'||tab==='grow'||tab==='move'){tab='friend';refresh();guide('album',false)}else returnAlbum();
       return true;
     }
     if(name.startsWith('fit-')){
@@ -162,6 +168,27 @@ function openAlbum(wardrobe=false,focus=progress.style){
     }
     if(!name.startsWith('cast-'))return false;
     const op=name.slice(5);
+    if(op==='move'&&a.known.includes(id)){
+      tab='move';card();setPose(catMoves[id].pose);guide('moveBook');sound.play('move',palIds.indexOf(id));return true;
+    }
+    if(tab==='move'&&op==='raise'){
+      if(!powerBook.upgrade(progress,id,save)){note('还没升级，请检查星砂、亲密度和存储');return true}
+      card();setPose('cheer');sound.play('win');burst(310,294,35,175);
+      tellPal(catMoves[id].name+' 升到 Lv.'+powerBook.rank(progress,id).level+' 啦！',true);return true;
+    }
+    if(tab==='move'&&op.startsWith('team-')){
+      const key=op.slice(5);
+      if(tandemMoves.some(([a,b])=>a===id&&b===key||b===id&&a===key)&&chooseHelper(progress,key)){
+         save();strip();card();setPose('wave');sound.play('tandem');
+         tellPal(a.helper===key?'带上'+styles[id]+'上岛，绝招会自动变成合招！':'取消随行啦');
+      }
+      return true;
+    }
+    if(tab==='move'&&op==='try'&&changePal(progress,id)){
+      save();returnToIsland=false;
+      if(!openIsland(-1,true))note('暂时不能打开小岛');
+      return true;
+    }
     if(palIds.includes(op)){id=op;tab='friend';refresh();introduce();sound.play('tap');return true}
     if(['info','dress','grow'].includes(op)){tab=op;refresh();guide(op==='dress'?'dress':op==='grow'?'grow':'album',op!=='info');sound.play('tap');return true}
     if(op==='help'&&chooseHelper(progress,id)){
