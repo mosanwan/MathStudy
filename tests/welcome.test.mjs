@@ -7,7 +7,7 @@ const script=id=>new Script(readFileSync(new URL('../prototype/'+id+'.js',import
 const read=(ctx,code)=>new Script(code).runInContext(ctx);
 const engine=createContext({});
 script('vendor/three.min').runInContext(engine);
-const init=['art','cat','garden','lake','questions','shell','fishing','family','night','festival','cat3d',
+const init=['art','cat','garden','lake','questions','slots','shell','fishing','family','night','festival','cat3d',
  'trails','adventure','pals','album','park','atlas','book','claw','picnicIcons','picnic','picnicCat','welcome'].map(script);
 const game=script('game');
 const noop=()=>{};
@@ -15,9 +15,9 @@ const day='2027-3-15';
 const has=(html,name)=>html.includes('data-act="'+name+'"');
 
 // 使用实际场景、模型、页面路由和进度初始化。只替代显卡、浏览器节点、时钟及声音。
-function boot({gl='none',saved={},reduce=false}={}){
+function boot({gl='none',saved={},reduce=false,stored}={}){
  const nodes=new Map(),frames=new Map(),effects=[],music=[],cats=[],warn=[];
- let now=100,id=0,raw=JSON.stringify({done:0,day,...saved});
+ let now=100,id=0,raw=stored===undefined?JSON.stringify({done:0,day,...saved}):stored;
  const doc=new EventTarget(),events=new EventTarget();
  function element(){
    const classes=new Set();
@@ -95,7 +95,8 @@ function boot({gl='none',saved={},reduce=false}={}){
  }
  return {ctx,doc,sheet,node,act,advance,pointer,cats,effects,music,warn,gpu,frames,
    p:read(ctx,'progress'),page:()=>scene.dataset.page,html:()=>html,view:()=>view,
-   saved:()=>JSON.parse(raw),back:()=>ctx.gameBack()};
+   stored:()=>raw,saved:()=>JSON.parse(JSON.stringify(ctx.createSaveSlots('test',read(ctx,'defaults'),ctx.localStorage).current().data)),
+   back:()=>ctx.gameBack()};
 }
 function checkHome(h,flat){
  assert.equal(h.page(),'home');
@@ -123,6 +124,37 @@ test('冷启动直达主界面，无 WebGL 也保留主入口和家长设置，�
    assert.ok(has(h.html(),'topics'));assert.equal(h.p.grade,grade);
    h.back();checkHome(h,true);
  }
+});
+test('首页单个默认档保持简洁，改名或增加档案后显示当前名字与管理入口',()=>{
+ const first=boot({stored:null});
+ assert.equal(has(first.html(),'saves'),false);
+ assert.equal(read(first.ctx,'saveSlots.rename(1,"小花")'),true);
+ first.ctx.home();
+ assert.ok(has(first.html(),'saves'));
+ assert.match(first.html(),/小花/);
+ assert.equal(read(first.ctx,'saveSlots.rename(1,"小岛 1")'),true);
+ assert.equal(read(first.ctx,'saveSlots.create("宝儿",{...defaults(),grade:4})'),true);
+ const second=boot({stored:first.stored(),gl:'ok'});
+ checkHome(second,false);
+ assert.equal(second.p.grade,4);
+ assert.equal(second.p.pals.known.length,1);
+ assert.ok(has(second.html(),'saves'));
+ assert.match(second.html(),/宝儿/);
+ second.ctx.finishIsland();
+ assert.equal(read(second.ctx,'saveSlots.switchTo(1)'),true);
+ const back=boot({stored:second.stored()});
+ checkHome(back,true);
+ assert.ok(has(back.html(),'saves'));
+ assert.match(back.html(),/小岛 1/);
+ assert.doesNotMatch(back.html(),/宝儿/);
+});
+test('启动时存档损坏，首页显示提示且自动存盘不会覆盖原始内容',()=>{
+ const stored='{"version":1,"slots":[';
+ const h=boot({stored});
+ checkHome(h,true);
+ assert.match(h.node('note').textContent,/存档/);
+ assert.equal(h.stored(),stored);
+ assert.equal(has(h.html(),'saves'),false);
 });
 test('今日已计次的钓鱼仍能继续，零次与隔日旧局不会显示过期的继续按钮',()=>{
  const run={grade:3,topic:1,index:1,lives:2,difficulty:1,started:true,wrong:[]};

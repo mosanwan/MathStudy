@@ -4,9 +4,10 @@ import {readFileSync} from 'node:fs';
 import {createContext, Script} from 'node:vm';
 
 // 沿用成品脚本的装载顺序和点击路由。PIN 服务、DOM、时钟和存储全在用例内。
-const source=['art','cat','garden','questions','shell','parent','fishing','family','picnicIcons','welcome','game'].map(name=>
+const source=['art','cat','garden','questions','slots','saveFile','shell','parent','saveDesk','fishing','family','picnicIcons','welcome','game'].map(name=>
  new Script(readFileSync(new URL('../prototype/'+name+'.js',import.meta.url),'utf8'),{filename:name+'.js'}));
 const value=(ctx,text)=>new Script(text).runInContext(ctx);
+const plain=x=>JSON.parse(JSON.stringify(x));
 const noop=()=>{};
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 const sample='0'.repeat(6),other='1'.repeat(6);
@@ -29,8 +30,8 @@ function events(target={}){
  };
  return target;
 }
-function harness({initial={},first=false}={}){
- let now=+new Date(2027,2,14,10),seq=0;
+function harness({initial={},first=false,stored}={}){
+ let now=+new Date(2027,2,14,10),seq=0,reloads=0;
  const tasks=new Map(),frames=new Map();
  function time(ms){
    const end=now+ms;
@@ -44,9 +45,9 @@ function harness({initial={},first=false}={}){
  }
  const doc=events({hidden:false,documentElement:{clientWidth:1200,clientHeight:750}});
  function el(data={}){
-   return events({dataset:data,style:{},isConnected:true,disabled:false,textContent:'',
+   return events({dataset:data,style:{},isConnected:true,disabled:false,textContent:'',value:'',
      classList:{add:noop,remove:noop,toggle:noop},setAttribute(k,v){this[k]=v},
-     focus(){doc.activeElement=this},closest(){return this.dataset.act?this:null},
+     focus(){doc.activeElement=this},select:noop,closest(){return this.dataset.act?this:null},
      replaceChildren:noop,setPointerCapture:noop});
  }
  const base=Object.fromEntries(['frame','sheet','scene','sound','note','fx'].map(id=>[id,el()]));
@@ -66,8 +67,10 @@ function harness({initial={},first=false}={}){
      content=html;
      items.forEach(b=>b.isConnected=false);items=buttons(html);
      if(host===sheet){
-       ids.clear();
-       for(const [,id] of html.matchAll(/\sid="([^"]+)"/g))ids.set(id,el());
+       ids.forEach(e=>e.isConnected=false);ids.clear();
+       for(const [tag,id] of html.matchAll(/<[^>]*\sid="([^"]+)"[^>]*>/g)){
+         const e=el();e.id=id;e.value=tag.match(/\svalue="([^"]*)"/)?.[1]||'';ids.set(id,e);
+       }
        dots=el();dots.children=Array.from({length:6},()=>el());
      }else{
        if(family)family.isConnected=false;
@@ -83,11 +86,12 @@ function harness({initial={},first=false}={}){
      if(selector==='button')return items[0];
      if(selector==='.pg-dots')return dots;
      if(selector==='.family-right')return family;
+     if(selector.startsWith('#'))return ids.get(selector.slice(1))||null;
      return items.find(b=>selector==='[data-act="'+b.dataset.act+'"]');
    };
    host.querySelectorAll=()=>items.filter(b=>b.dataset.act.startsWith('pin-'));
  }
- const disk={raw:JSON.stringify({done:0,grade:2,day:today,spent:2,limit:3,run:current,...initial}),
+ const disk={raw:stored===undefined?JSON.stringify({done:0,grade:2,day:today,spent:2,limit:3,run:current,...initial}):stored,
    fail:false,writes:0,getItem(){return this.raw},setItem(k,v){
      if(this.fail)throw new Error('fake storage full');
      this.writes++;this.raw=v;
@@ -104,7 +108,7 @@ function harness({initial={},first=false}={}){
    }
  };
  const sound=Object.fromEntries(['play','say','scene','configure','stopVoice','pause','resume','unlock'].map(k=>[k,noop]));
- const glob=events({pinStore,document:doc,localStorage:disk,sound,matchMedia:()=>({matches:false}),
+ const glob=events({pinStore,document:doc,localStorage:disk,location:{reload(){reloads++}},sound,matchMedia:()=>({matches:false}),
    Date:class extends Date{constructor(...args){super(...(args.length?args:[now]))}static now(){return now}},
    performance:{now:()=>now},
    setTimeout(fn,ms){tasks.set(++seq,{at:now+ms,fn});return seq},clearTimeout:id=>tasks.delete(id),
@@ -132,6 +136,20 @@ function harness({initial={},first=false}={}){
  async function settings(){
    click('settings');await pin();assert.ok(gate.isParent());assert.ok(ids.has('pg-max'));
  }
+ async function desk(){
+   await settings();click('slot-open');
+   assert.ok(gate.isParent());assert.ok(sheet.querySelector('[data-act="slot-new"]'));
+ }
+ function nameSlot(action,name){
+   click('slot-'+action);
+   const input=ids.get('slot-name');
+   assert.ok(input);input.value=name;input.emit('input');sheet.emit('input',{target:input});
+   click('slot-commit');
+ }
+ function clean(action){
+   click('slot-clean');click('slot-'+action);click('slot-confirm');
+   assert.equal(gate.isParent(),false);assert.equal(ids.get('stitle').textContent,'家长验证');
+ }
  function hidden(on){doc.hidden=on;doc.emit('visibilitychange')}
  function budget(n,save='save'){
    const delta=n-Number(ids.get('pg-max').textContent);
@@ -143,9 +161,11 @@ function harness({initial={},first=false}={}){
    doc.emit('pointerdown',event);target.onpointerdown(event);
    return ()=>target.onpointerup(event);
  }
- return {ctx,doc,sheet,scene,disk,p,gate,pinStore,click,pin,key,time,settings,hidden,budget,hold,
+ const saved=()=>ctx.createSaveSlots(value(ctx,'key'),value(ctx,'defaults'),disk);
+ return {ctx,doc,sheet,scene,disk,p,gate,pinStore,click,pin,key,time,settings,hidden,budget,hold,desk,nameSlot,clean,
    stall:ms=>{now+=ms},id:doc.getElementById,mode:()=>value(ctx,'mode'),family:()=>family,
-   persisted:()=>JSON.parse(disk.raw),el};
+   persisted:()=>plain(saved().current().data),slots:()=>plain(saved().list()),active:()=>plain(saved().current()),
+   reloads:()=>reloads,reboot:()=>harness({stored:disk.raw}),el};
 }
 
 test('未通过 PIN 的家长设置、年级和周报均不可访问，退格和取消有效',async()=>{
@@ -305,4 +325,243 @@ test('设置内保存与完成、周报快捷调整的写盘失败都回滚，�
  h.disk.fail=false;h.hold(4);h.time(1500);
  assert.equal(h.p.limit,4);assert.equal(h.persisted().limit,4);assert.equal(h.persisted().spent,2);
  assert.deepEqual(h.persisted().run,current);
+});
+
+const history={done:2,grade:4,stats:[{day:today,right:3}],review:[{text:'3 × 7',answer:'21'}],
+ facts:{seen:3},stars:[1,3],music:25,effects:55,voice:10,limit:5};
+function twoSlots(){
+ const h=harness({initial:history});
+ assert.equal(value(h.ctx,'saveSlots.create("豆豆",{...defaults(),grade:6,day:localDay()})'),true);
+ assert.equal(value(h.ctx,'saveSlots.switchTo(1)'),true);
+ return h.reboot();
+}
+
+test('首页快捷入口和设置内入口都要家长授权，关闭、返回后不能再使用旧按钮',async()=>{
+ const h=twoSlots();
+ h.click('saves');
+ assert.equal(h.id('stitle').textContent,'家长验证');
+ assert.equal(h.id('slot-name'),null);
+ await h.pin(other);
+ assert.equal(h.gate.isParent(),false);
+ assert.equal(h.sheet.querySelector('[data-act="slot-new"]'),undefined);
+ await h.pin();
+ assert.ok(h.gate.isParent());
+ assert.match(h.sheet.innerHTML,/豆豆/);
+ h.click('slot-new');assert.ok(h.id('slot-name'));
+ h.ctx.gameBack();assert.equal(h.id('slot-name'),null);assert.ok(h.gate.isParent());
+ h.click('slot-rename');h.click('slot-back');assert.equal(h.id('slot-name'),null);
+ h.click('close');assert.equal(h.gate.isParent(),false);
+ for(const act of ['slot-select-2','slot-switch','slot-backup','slot-confirm']){
+   h.sheet.emit('click',{target:h.el({act})});
+ }
+ assert.equal(h.active().id,1);assert.equal(h.active().backupAt,0);assert.equal(h.reloads(),0);
+ await h.desk();
+ assert.equal(h.pinStore.calls,3);
+ h.click('slot-back');
+ assert.ok(h.id('pg-max'));assert.ok(h.gate.isParent());
+});
+
+test('存档管理改名后新建，重新载入前阻止旧页面保存，切换后各自进度独立',async()=>{
+ const h=harness({initial:history});
+ await h.desk();
+ h.nameSlot('rename','  莲花湾  ');
+ assert.equal(h.active().name,'莲花湾');assert.equal(h.reloads(),0);
+ assert.equal(h.persisted().spent,2);assert.deepEqual(h.persisted().run,current);
+ h.nameSlot('new','桃子');h.time(1000);
+ assert.equal(h.reloads(),1);assert.equal(h.slots().length,2);
+ assert.equal(h.active().id,2);assert.equal(h.active().name,'桃子');
+ assert.equal(h.active().existing,false);
+ assert.equal(h.persisted().done,0);assert.equal(h.persisted().run,null);
+ assert.equal(h.persisted().limit,5);assert.equal(h.persisted().music,25);assert.equal(h.persisted().grade,4);
+ assert.deepEqual(h.persisted().stats,[]);assert.deepEqual(h.persisted().review,[]);
+ assert.equal(h.ctx.save(),false);assert.equal(h.ctx.gameBack(),true);
+ assert.equal(h.active().id,2);assert.equal(h.persisted().done,0);assert.equal(h.reloads(),1);
+ const g=h.reboot();
+ await g.desk();g.click('slot-select-1');
+ assert.equal(g.active().id,2);
+ g.click('slot-switch');g.time(1000);
+ assert.equal(g.reloads(),1);assert.equal(g.active().id,1);
+ assert.equal(g.active().name,'莲花湾');assert.equal(g.persisted().done,2);
+ assert.deepEqual(g.persisted().run,current);
+ assert.equal(g.ctx.save(),false);assert.equal(g.persisted().grade,4);
+});
+
+test('选定另一档可切换，也可复制为独立档，原档学习进度不变',async()=>{
+ const h=twoSlots();await h.desk();
+ h.click('slot-select-2');
+ assert.equal(h.active().id,1);
+ h.click('slot-switch');h.time(1000);
+ assert.equal(h.active().id,2);assert.equal(h.reloads(),1);
+ assert.equal(h.persisted().grade,6);
+ const g=h.reboot();await g.desk();
+ g.click('slot-select-1');g.nameSlot('copy','莲花副本');g.time(1000);
+ assert.equal(g.reloads(),1);assert.equal(g.active().name,'莲花副本');
+ assert.equal(g.persisted().done,2);assert.deepEqual(g.persisted().stars,history.stars);
+ assert.equal(g.slots().length,3);
+ const copy=g.reboot();
+ copy.p.done=3;assert.equal(copy.ctx.save(),true);
+ assert.equal(copy.slots()[0].data.done,2);assert.equal(copy.slots()[1].data.grade,6);
+ assert.equal(copy.persisted().done,3);
+});
+
+test('首次备份立即生效，二次备份和恢复先确认，恢复后可撤回并保留已用次数',async()=>{
+ const h=harness({initial:history});
+ await h.desk();h.click('slot-backup');
+ const at=h.active().backupAt;assert.ok(at>0);
+ h.click('slot-backup');assert.ok(h.sheet.querySelector('[data-act="slot-confirm"]'));
+ h.click('slot-back');assert.equal(h.active().backupAt,at);
+ h.click('close');
+ Object.assign(h.p,{done:3,spent:4,limit:4,music:0});
+ assert.equal(h.ctx.save(),true);
+ await h.desk();h.click('slot-restore');assert.equal(h.persisted().done,3);
+ h.click('slot-confirm');h.time(1000);
+ assert.equal(h.reloads(),1);assert.equal(h.persisted().done,2);
+ assert.equal(h.persisted().spent,4);assert.equal(h.persisted().limit,4);assert.equal(h.persisted().music,0);
+ const g=h.reboot();await g.desk();g.click('slot-restore');g.click('slot-confirm');g.time(1000);
+ assert.equal(g.reloads(),1);assert.equal(g.persisted().done,3);assert.equal(g.persisted().spent,4);
+});
+
+test('清学习记录再次验证，错误密码不能执行，成功只清除所选档学习数据',async()=>{
+ const h=twoSlots();await h.desk();h.clean('study');
+ assert.equal(h.pinStore.calls,1);
+ await h.pin(other);assert.equal(h.gate.isParent(),false);
+ assert.deepEqual(h.persisted().review,history.review);assert.equal(h.reloads(),0);
+ await h.pin();h.time(1000);assert.equal(h.pinStore.calls,3);
+ assert.equal(h.reloads(),1);
+ assert.deepEqual(h.persisted().review,[]);assert.deepEqual(h.persisted().stats,[]);
+ assert.deepEqual(h.persisted().facts,{});
+ assert.deepEqual(h.persisted().run,current);assert.deepEqual(h.persisted().stars,history.stars);
+ assert.equal(h.persisted().done,2);assert.equal(h.persisted().spent,2);
+ assert.equal(h.slots()[1].data.grade,6);
+});
+
+test('重置需再次验证，成功后保留设置和手动备份，删除只能操作非当前档',async()=>{
+ const h=twoSlots();await h.desk();h.click('slot-backup');const at=h.active().backupAt;
+ h.clean('reset');assert.equal(h.persisted().done,2);
+ await h.pin();h.time(1000);
+ assert.equal(h.reloads(),1);assert.equal(h.pinStore.calls,2);
+ assert.equal(h.active().backupAt,at);assert.equal(h.active().existing,false);
+ assert.equal(h.persisted().limit,5);assert.equal(h.persisted().voice,10);
+ assert.equal(h.persisted().grade,4);assert.equal(h.persisted().spent,2);
+ assert.equal(h.persisted().done,0);assert.equal(h.persisted().run,null);
+ const g=h.reboot();await g.desk();g.click('slot-clean');
+ const remove=g.sheet.querySelector('[data-act="slot-remove"]');
+ assert.ok(!remove||remove.disabled);
+ g.click('slot-back');g.click('slot-select-2');g.clean('remove');
+ await g.pin(other);assert.equal(g.slots().length,2);
+ await g.pin();g.time(1000);
+ assert.equal(g.slots().length,1);assert.equal(g.active().id,1);assert.equal(g.active().backupAt,at);
+ assert.equal(g.pinStore.calls,3);assert.equal(g.reloads(),0);
+});
+
+test('命名页、二次验证和等待中的请求在切后台或超时后失效，不会误删进度',async()=>{
+ for(const pause of [h=>h.hidden(true),h=>h.ctx.setGameActivityActive(false),h=>h.time(120000),h=>h.click('close')]){
+   const h=twoSlots();await h.desk();
+   h.click('slot-new');h.id('slot-name').value='不应建立';
+   pause(h);h.hidden(false);h.ctx.setGameActivityActive(true);
+   assert.equal(h.sheet.hidden,true);assert.equal(h.gate.isParent(),false);
+   h.sheet.emit('click',{target:h.el({act:'slot-commit'})});
+   assert.equal(h.slots().length,2);
+   await h.desk();h.click('slot-select-2');h.clean('remove');
+   let complete;
+   h.pinStore.pending=new Promise(resolve=>{complete=resolve});
+   await h.pin();assert.match(h.id('pg-error').textContent,/正在验证/);
+   pause(h);h.hidden(false);h.ctx.setGameActivityActive(true);
+   complete({ok:true});await flush();
+   assert.equal(h.sheet.hidden,true);assert.equal(h.gate.isParent(),false);
+   assert.equal(h.slots().length,2);assert.equal(h.active().id,1);assert.equal(h.reloads(),0);
+ }
+});
+
+test('名字不合法或重名保留输入，拼音输入法确认不提交，满六档禁用新增入口',async()=>{
+ const h=twoSlots();await h.desk();
+ h.nameSlot('rename','豆豆');
+ assert.match(h.id('slot-msg').textContent,/用过/);assert.equal(h.active().name,'小岛 1');
+ const input=h.id('slot-name');
+ input.value='<名字>';h.click('slot-commit');
+ assert.match(h.id('slot-msg').textContent,/特殊/);assert.equal(h.active().name,'小岛 1');
+ input.value='抹茶';
+ input.onkeydown({key:'Enter',isComposing:true,preventDefault:noop});
+ assert.equal(h.active().name,'小岛 1');
+ input.onkeydown({key:'Enter',isComposing:false,preventDefault:noop});
+ assert.equal(h.active().name,'抹茶');
+ h.click('slot-return');assert.equal(h.sheet.hidden,true);assert.equal(h.gate.isParent(),false);
+ for(let id=3;id<=6;id++)assert.equal(value(h.ctx,'saveSlots.create("新岛'+id+'",defaults())'),true);
+ const full=h.reboot();await full.desk();
+ assert.equal(full.slots().length,6);
+ for(const id of ['new','copy','import']){
+   assert.ok(full.sheet.querySelector('[data-act="slot-'+id+'"]').disabled);
+ }
+ assert.match(full.id('slot-msg').textContent,/6/);
+});
+
+test('保存失败不能触发切换、备份或删除，恢复可写后能够重试',async()=>{
+ const h=twoSlots();await h.desk();
+ const before=h.disk.raw;
+ h.disk.fail=true;
+ h.click('slot-select-2');h.click('slot-switch');
+ assert.match(h.id('slot-msg').textContent,/失败/);
+ assert.equal(h.reloads(),0);assert.equal(h.active().id,1);
+ h.click('slot-backup');assert.equal(h.slots()[1].backupAt,0);
+ h.clean('remove');await h.pin();
+ assert.equal(h.disk.raw,before);assert.equal(h.reloads(),0);
+ assert.match(h.id('slot-msg').textContent,/失败/);
+ h.disk.fail=false;
+ h.clean('remove');await h.pin();
+ assert.equal(h.slots().length,1);assert.equal(h.active().id,1);
+});
+
+test('当前进度写入失败时只能导出本次进度，重试成功后再允许管理',async()=>{
+ const h=harness({initial:{done:1,run:null}});
+ let json;
+ h.ctx.CatFiles={exportSave(text){json=text}};
+ h.disk.fail=true;
+ const before=h.disk.raw;
+ value(h.ctx,'progress.done=3; save()');
+ await h.settings();h.click('slot-open');
+ assert.ok(!h.sheet.querySelector('[data-act="slot-new"]'));
+ h.click('slot-export');
+ assert.equal(JSON.parse(json).data.done,3);
+ assert.equal(h.disk.raw,before);
+ h.ctx.onCatFile('exported');
+ h.disk.fail=false;h.click('slot-open');
+ assert.equal(h.persisted().done,3);
+ assert.ok(h.sheet.querySelector('[data-act="slot-new"]'));
+});
+
+test('从系统文件选择器返回后先解锁再预览，导入另建存档，不覆盖本机进度',async()=>{
+ const h=harness({initial:{done:2,grade:5,run:null,stars:[0,2]}});
+ let json,imports=0;
+ h.ctx.CatFiles={exportSave(text){json=text},importSave(){imports++}};
+ await h.desk();h.click('slot-backup');h.click('slot-export');
+ assert.ok(json,h.id('slot-msg').textContent);
+ const exported=JSON.parse(json);
+ assert.equal(exported.data.done,2);assert.equal(exported.name,'小岛 1');
+ assert.equal('backup' in exported,false);assert.equal('slots' in exported,false);
+ h.ctx.onCatFile('exported');assert.match(h.id('slot-msg').textContent,/已导出/);
+ h.click('slot-import');assert.equal(imports,1);
+ h.ctx.setGameActivityActive(false);h.ctx.setGameActivityActive(true);
+ h.ctx.onCatFile('imported',json);
+ assert.equal(h.id('stitle').textContent,'家长验证');
+ assert.equal(h.id('slot-name'),null);assert.doesNotMatch(h.sheet.innerHTML,/小岛 1/);
+ await h.pin(other);assert.equal(h.id('slot-name'),null);assert.equal(h.slots().length,1);
+ await h.pin();assert.ok(h.id('slot-name'));assert.notEqual(h.id('slot-name').value,'小岛 1');
+ h.id('slot-name').value='湖畔';h.click('slot-commit');h.time(1000);
+ assert.equal(h.reloads(),1);assert.equal(h.slots().length,2);
+ assert.equal(h.active().name,'湖畔');assert.equal(h.active().backupAt,0);
+ assert.equal(h.persisted().grade,5);assert.deepEqual(h.persisted().stars,[0,2]);
+ assert.ok(h.slots()[0].backupAt>0);
+});
+
+test('文件取消、重复回调及损坏的文件都不会建立新存档',async()=>{
+ const h=twoSlots();h.ctx.CatFiles={importSave:noop};
+ await h.desk();
+ const raw=h.disk.raw;
+ h.click('slot-import');h.ctx.onCatFile('cancel');
+ h.ctx.onCatFile('imported','{}');
+ assert.equal(h.id('slot-msg').textContent,'');
+ h.click('slot-import');h.ctx.onCatFile('imported','{"name":"错误"}');
+ assert.match(h.id('slot-msg').textContent,/无效|损坏/);
+ assert.equal(h.id('slot-name'),null);
+ assert.equal(h.disk.raw,raw);assert.equal(h.reloads(),0);
 });

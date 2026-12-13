@@ -8,4 +8,5 @@ android/.signing/
 *.keystore
 *.pass
 *.apk
+MathStudy-*.json
 /喵爪奇遇岛.html

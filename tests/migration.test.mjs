@@ -5,9 +5,11 @@ import assert from 'node:assert/strict';
 
 const script = id=>new Script(readFileSync(new URL('../prototype/'+id+'.js',import.meta.url),'utf8'),{filename:id+'.js'});
 const run=(ctx,code)=>new Script(code).runInContext(ctx);
+const key='dongting-adventure-preview-1';
+const plain=data=>JSON.parse(JSON.stringify(data));
 function state(old=null){
   const saved=new Map(), mute=[],nodes=new Map();
-  if(old)saved.set('dongting-adventure-preview-1',JSON.stringify(old));
+  if(old)saved.set(key,JSON.stringify(old));
   const dom=new EventTarget();
   Object.assign(dom,{documentElement:{clientWidth:2560,clientHeight:1600},getElementById:id=>{
     if(!nodes.has(id))nodes.set(id,Object.assign(new EventTarget(),{style:{},setAttribute(){}}));
@@ -15,7 +17,7 @@ function state(old=null){
   }});
   const ctx=createContext({document:dom,matchMedia:()=>({matches:false}),localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)},
     window:{},addEventListener(){},sound:{configure(){},unlock(){},pause(){mute.push(true)},resume(){mute.push(false)}}});
-  for(const id of ['art','garden','house','festival','adventure','pursuit','firefly','shell','pals'])script(id).runInContext(ctx);
+  for(const id of ['art','garden','house','festival','adventure','pursuit','firefly','slots','shell','pals'])script(id).runInContext(ctx);
   const p=run(ctx,'setupPals(progress,existingSave);progress');
   return {ctx,p,saved,mute,call:expr=>run(ctx,expr)};
 }
@@ -30,16 +32,45 @@ test('0.5 单册短数组和进行中钓鱼升级后保留，六年级胜利也�
  assert.equal(p.topic.length,7);
  assert.equal(p.stars.length,9);
  p.trips[6]+=3;ctx.save();
- const after=JSON.parse(saved.get('dongting-adventure-preview-1'));
+ const loaded=state(JSON.parse(saved.get(key))),after=plain(loaded.p);
  assert.deepEqual(after.run,run);
  assert.deepEqual(after.placed,['cushion']);assert.equal(after.limit,4);assert.equal(after.spent,1);
  assert.equal(after.pals.cats.silver.hat,'flower');
  assert.equal(call('paws()'),8);
- assert.equal(state(after).call('totals()'),13);
+ assert.equal(loaded.call('totals()'),13);
 });
 test('新朋友需逐步加入，刷新不会误识别为 0.5 玩家',()=>{
- const {ctx,p}=state();ctx.save();
- assert.equal(state(p).p.pals.known.length,1);
+ const {ctx,saved}=state();ctx.save();
+ assert.equal(state(JSON.parse(saved.get(key))).p.pals.known.length,1);
+});
+test('老玩家、新建和重置的档案分别初始化伙伴，切换回来仍识别旧档',()=>{
+ const old=state({done:2,grade:5,style:'silver',trips:[0,0,2]});
+ const reload=h=>state(JSON.parse(h.saved.get(key)));
+ assert.deepEqual(plain(old.p.pals.known),['ginger','milk','silver']);
+ assert.equal(old.call('saveSlots.create("萌萌",defaults())'),true);
+ const fresh=reload(old);
+ assert.equal(fresh.call('existingSave'),false);
+ assert.deepEqual(plain(fresh.p.pals.known),['ginger']);
+ assert.equal(fresh.ctx.save(),true);
+ assert.equal(fresh.call('saveSlots.switchTo(1)'),true);
+ const back=reload(fresh);
+ assert.equal(back.call('existingSave'),true);
+ assert.equal(back.p.grade,5);
+ assert.equal(back.p.trips[2],2);
+ assert.equal(back.p.style,'silver');
+ assert.deepEqual(plain(back.p.pals.known),['ginger','milk','silver']);
+ assert.equal(back.call('saveSlots.reset(1,defaults())'),true);
+ const reset=reload(back);
+ assert.equal(reset.call('existingSave'),false);
+ assert.deepEqual(plain(reset.p.pals.known),['ginger']);
+ assert.equal(reset.call('saveSlots.list()[1].existing'),true);
+});
+test('损坏存档进入暂存状态，不用默认进度覆盖原数据',()=>{
+ const invalid={version:1,slots:[],active:1};
+ const h=state(invalid);
+ assert.equal(h.call('noSave'),true);
+ assert.equal(h.ctx.save(),false);
+ assert.equal(h.saved.get(key),JSON.stringify(invalid));
 });
 test('丢声音焦点不冻结画面。进入后台时即使恢复声音焦点也不播放',()=>{
  const {ctx,mute,call}=state(),w=ctx.window;

@@ -6,11 +6,9 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const defaults=()=>({done:0,festival:0,stats:[],night:false,hat:'',mute:false,music:45,effects:70,voice:90,classic:false,grade:2,style:'ginger',
   topic:[0,0,0,0,0,0,0],trips:[0,0,0,0,0,0,0],owned:[],placed:[],
   limit:3,day:'',spent:0,run:null,review:[],difficulty:0});
-let existingSave=false,progress=defaults(),round=null,mode='home',noteTimer,turnTimer,noSave=false;
-try{
- const s=JSON.parse(localStorage.getItem(key));
- if(s&&[0,1,2,3].includes(s.done)){progress={...progress,...s};existingSave=true}
-}catch{noSave=true}
+const saveSlots=createSaveSlots(key,defaults),openingSlot=saveSlots.current();
+const existingSave=!!openingSlot?.existing;
+let progress=openingSlot?.data||defaults(),round=null,mode='home',noteTimer,turnTimer,noSave=!openingSlot,switchingSave=false;
 // 早期版本只写当前年级。逐项迁移，别让缺项在首次加爪印时变成 NaN。
 function normalizeYearSave(p){
  p.grade=[1,2,3,4,5,6].includes(p.grade)?p.grade:2;
@@ -30,7 +28,9 @@ function normalizeYearSave(p){
 }
 normalizeYearSave(progress);
 function save(){
- try{localStorage.setItem(key,JSON.stringify(progress));noSave=false;return true}catch{noSave=true;return false}
+ if(switchingSave)return false;
+ noSave=!saveSlots.save(progress);
+ return !noSave;
 }
 function resize(){
  const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
@@ -93,12 +93,15 @@ const needed={none:0,bow:1,flower:2,gold:3};
 const opts=(values,chosen,field)=>values.map(([v,label])=>button(field+'-'+v,label,'white choice '+(chosen==v?'selected':''),'aria-pressed="'+(chosen==v)+'"')).join('');
 let lastTrigger;
 function closeSheet(keepParent=false){
+ if(switchingSave)return;
+ globalThis.saveDesk?.close();
  if(!keepParent)parentGate.clear();
  sound.stopVoice();sheet.hidden=true;sheet.innerHTML='';scene.inert=false;$('sound').inert=false;
  if(mode==='home')globalThis.refreshPicnicDock?.();
  if(lastTrigger?.isConnected)lastTrigger.focus({preventScroll:true});
 }
 function panel(id){
+ if(id==='saves'){if(parentGate.go(id))saveDesk.open();return}
  if((id==='grade'||id==='settings')&&!parentGate.go(id))return;
  sound.stopVoice();
  const p=progress;
@@ -136,6 +139,7 @@ sheet.addEventListener('click',e=>{
  if(!el){if(e.target===sheet)closeSheet();return}
  const [what,pick]=el.dataset.act.split('-');
  if(what==='pin'){parentGate.input(pick);return}
+ if(what==='slot'){saveDesk.action(el.dataset.act.slice(5));return}
  if(['family','grade','year','budget','change'].includes(what)&&!parentGate.isParent()){parentGate.lock();return}
  if(what==='budget'){parentGate.budget(pick);return}
  if(what==='change'){parentGate.ask('change');return}

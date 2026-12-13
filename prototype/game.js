@@ -198,7 +198,7 @@ function act(action){
  if(action==='classic'){
     progress.classic=!progress.classic;save();mainMap();return;
  }
- if(['settings','grade','topics'].includes(action)){panel(action);sound.play('tap');return}
+ if(['settings','grade','topics','saves'].includes(action)){panel(action);sound.play('tap');return}
  if(action==='home'){sound.play('back');if(['clouds','river','bells','bowling'].includes(mode)&&playViaPark){openPark();return}if(returnToIsland){returnToIsland=false;if(openIsland(-1))return}home();return}
  if(action==='garden'){garden();sound.play('tap');return}
  if(action==='petcat'){petCat();return}
@@ -262,6 +262,8 @@ scene.addEventListener('click',e=>{
  const el=e.target.closest('[data-act]');if(el)act(el.dataset.act);
 });
 window.gameBack=()=>{
+ if(switchingSave)return true;
+ if(!sheet.hidden&&globalThis.saveDesk?.back())return true;
  if(!sheet.hidden){closeSheet();return true}
  if(globalThis.bookAction?.('escape'))return true;
  if(mode==='postcard'&&globalThis.postcardAction?.('escape'))return true;

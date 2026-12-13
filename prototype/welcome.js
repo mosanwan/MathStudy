@@ -50,13 +50,16 @@ function home(flat=false){
  returnToIsland=false;playViaPark=false;
  const night=progress.night&&progress.festival===3;
  const stage=flat||typeof THREE==='undefined'?null:createPicnic(night);
+ const active=saveSlots.current();
+ const slot=active&&(active.name!=='小岛 1'||saveSlots.list().length>1)?
+   button('saves',active.name,'wc-profile','aria-label="存档管理，当前为'+active.name+'"'):'';
  const pet=stage?'<button class="wc-cat" id="wc-cat" aria-label="摸摸'+catName()+'，或拖动逗猫"></button>':picnicFallback(night);
  swap('home',`<div class="wc-view${night?' wc-night':''}">
     ${pet}${picnicTitle()}${picnicBar(progress,night)}
-    <div class="wc-tag"><b>${catName()}</b><span>Lv.${petLevel()}</span><i id="pal-meter"></i></div>
+    <div class="wc-tag">${slot}<b>${catName()}</b><span>Lv.${petLevel()}</span><i id="pal-meter"></i></div>
     ${picnicDestinations(progress,!stage)}
    </div>`);
  if(stage)stage.mount();
  if(night)sound.scene('night');
- if(noSave)note('设备未能保存进度');
+ if(noSave)note(saveSlots.error()||'设备未能保存进度');
 }

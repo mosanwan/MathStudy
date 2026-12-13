@@ -23,18 +23,19 @@ const parentGate=(()=>{
    clear();
    if(!systemActive||document.hidden)return;
    session=true;until=Date.now()+120000;touch();
+   if(typeof destination==='function'){destination();return}
    if(destination==='family'){
      if(!sheet.hidden)closeSheet(true);
      family();
    }else panel(destination);
  }
- function ask(destination){
+ function ask(destination,reason=''){
    if(!systemActive||document.hidden)return;
    if(sheet.hidden)lastTrigger=document.activeElement;
    clear();
    const status=pinStore.status();
    dialog={target:destination,stage:status.state==='new'?'create':destination==='change'?'old':'verify',
-           input:'',previous:'',repeat:'',busy:false};
+           reason,input:'',previous:'',repeat:'',busy:false};
    until=Date.now()+120000;touch();
    sound.stopVoice();sheet.hidden=false;scene.inert=true;$('sound').inert=true;
    const keys=[1,2,3,4,5,6,7,8,9,'del',0,'ok'];
@@ -60,7 +61,8 @@ const parentGate=(()=>{
      replace:['设置新密码','请输入新的 6 位数字。']
    }[d.stage];
    $('stitle').textContent=failed?'家长设置已锁定':text[0];
-   $('pg-tip').innerHTML=failed?'暂时无法读取本机密码。<br>请检查本机存储后重试。':text[1];
+   if(d.reason&&!failed&&d.stage==='verify')$('pg-tip').textContent=d.reason;
+   else $('pg-tip').innerHTML=failed?'暂时无法读取本机密码。<br>请检查本机存储后重试。':text[1];
    $('pg-error').textContent=failed?'':pause?'请在 '+pause+' 秒后再试':d.busy?'正在验证…':message;
    const dots=sheet.querySelector('.pg-dots');
    dots.setAttribute('aria-label','已输入 '+d.input.length+' 位');
@@ -108,8 +110,9 @@ const parentGate=(()=>{
  function settings(volume){
    draft=progress.limit;
    const year=yearNames[progress.grade];
-   return `<div class="pg-grid"><section class="pg-budget"><h3>每日副本次数</h3>
-       <p>钓鱼副本 · 各年级共用</p>
+   return `${button('slot-open',icon('home-door')+'存档管理','white pg-saves')}
+     <div class="pg-grid"><section class="pg-budget"><h3>每日副本次数</h3>
+       <p class="pg-active-name">${saveSlots.current()?.name||'存档不可用'} · 各年级共用</p>
        <div class="pg-counter">${button('budget-less','−','white','aria-label="减少次数"')}
        <strong id="pg-max"></strong>${button('budget-more','＋','white','aria-label="增加次数"')}</div>
        <p id="pg-left" role="status"></p>
